@@ -217,7 +217,7 @@ Example: `if not _G.charSelectExists then return end`
 
 # Hooks
 
-## hook_allow_menu_open()
+## hook_allow_menu_open
 `_G.charSelect.hook_allow_menu_open()` - A function that allows you to hook a function to prevent the menu from opening.
 
 Provide a function you'd like to hook as an argument.
@@ -242,7 +242,7 @@ Provide a function you'd like to hook as an argument.
 
 Example:
 ```lua
-function render_in_menu
+function render_in_menu()
     djui_hud_set_resolution(RESOLUTION_N64)
     djui_hud_set_font(FONT_MENU)
     djui_hud_print_text("API Documentation", 10, 10, 1, 1)
