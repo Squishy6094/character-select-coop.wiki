@@ -1,5 +1,5 @@
 # Functions
-## character_add()
+## character_add
 
 `_G.charSelect.character_add()` - A function that Adds a Character to the Character Table, has 8 inputs:
 
@@ -14,14 +14,14 @@
 | Life Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
 | Camera Scale | integer | Zooms the camera based on a multiplier (Default 1.0) | `1.2` |
 
-### Full Example:
+**Full Example:**
 ```lua
 _G.charSelect.character_add("Custom Model", {"Custom Model Description", "Custom Model Description"}, "Custom Model Creator", {r = 255, g = 200, b = 200}, E_MODEL_CUSTOM_MODEL, CT_MARIO, get_texture_info("custom-icon"))
 ```
 
 Note that any of these fields can be left as `nil`, and Character Select will fill in the field for you.
 
-## character_add_voice()
+## character_add_voice
 `_G.charSelect.character_add_voice()` - A function that adds a voice to a character, has 2 inputs
 
 | Variable Name | Valid Input Types | Extra Info | Example |
@@ -89,7 +89,7 @@ end)
 
 Examples of these can be found in the [Character Select Template](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/constants.md#enum-CharacterSound)
 
-## character_add_caps()
+## character_add_caps
 `_G.charSelect.character_add_caps()` - A function that adds caps to a character, has 2 inputs
 
 | Variable Name | Valid Input Types | Extra Info | Example |
@@ -107,7 +107,7 @@ local CAPTABLE_CHAR = {
 }
 ```
 
-## character_add_celebration_star()
+## character_add_celebration_star
 `_G.charSelect.character_add_celebration_star()` - A function that adds a celebration star model to a character, has 3 inputs
 
 | Variable Name | Valid Input Types | Extra Info | Example |
@@ -116,7 +116,7 @@ local CAPTABLE_CHAR = {
 | Star Model | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
 | Star Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
 
-## character_edit()
+## character_edit
 `_G.charSelect.character_edit()` - A function that Edits an Existing Character, has 1 unique input, all other inputs mimic [`_G.charSelect.character_add()`](/API-doc.md#_gcharselectcharacter_add)
 
 | Variable Name | Valid Input Types | Extra Info | Example |
@@ -131,7 +131,7 @@ local CAPTABLE_CHAR = {
 | Life Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
 | Camera Scale | integer | Zooms the camera based on a multiplier (Default 1.0) | `1.2` |
 
-## character_get_current_table()
+## character_get_current_table
 `_G.charSelect.character_get_current_table()` - A function that returns the Current Character's Table, can be used to get name, texture, etc.
 
 Returns the following:
@@ -150,36 +150,36 @@ Returns the following:
 
 Usage Example: `_G.charSelect.character_get_current_table().name` or `currCharInfo = _G.charSelect.character_get_current_table()`
 
-## character_get_current_number()
+## character_get_current_number
 `_G.charSelect.character_get_current_number()` - A function that returns the Current Character's Number (integer) in the Character Table
 
-## character_get_number_from_string()
+## character_get_number_from_string
 `_G.charSelect.character_get_number_from_string()` - A function that returns the Current Character's Number (integer) in the Character Table based on the Input
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
 | Name | string | Character's Name you're Searching for | `"Custom Model"` |
 
-## header_set_texture()
+## header_set_texture
 `_G.charSelect.header_set_texture()` - A function that sets the Header Texture for the Character Select Menu
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
 | Header Texture | string | Texture of the Header you're using | `get_texture_info("char-select-text")` |
 
-## version_get()
+## version_get
 `_G.charSelect.version_get()` - A function that returns the current version of the mod in string format
 
-## is_menu_open()
+## is_menu_open
 `_G.charSelect.is_menu_open()` - A function that returns either True or False if the Menu is Open or not.
 
-## is_options_open()
+## is_options_open
 `_G.charSelect.is_options_open()` - A function that returns either True or False if the Menu Options is Open or not.
 
-## get_menu_color()
+## get_menu_color
 `_G.charSelect.get_menu_color()` - A function that returns the current menu color in table form `{r, g, b}`
 
-## get_options_status()
+## get_options_status
 `_G.charSelect.get_options_status()` - A function that returns the status of an inputted value relative to the option table
 
 Inputs can be the following:
@@ -193,10 +193,10 @@ _G.charSelect.optionTableRef.localModels = 6
 _G.charSelect.optionTableRef.debugInfo = 7
 _G.charSelect.optionTableRef.resetSaveData = 8
 ```
-## character_get_voice()
+## character_get_voice
 `_G.charSelect.character_get_voice()` - Returns the current character's Voicetable, Primarily when hooking a character's voice
 
-## character_get_life_icon()
+## character_get_life_icon
 `_G.charSelect.character_get_voice()` - Returns a Character's Icon from the Local Index based on the Input
 
 | Variable Name | Valid Input Types | Extra Info | Example |
