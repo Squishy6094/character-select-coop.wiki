@@ -250,3 +250,78 @@ end
 
 _G.charSelect.hook_render_in_menu(render_in_menu)
 ```
+
+# Tips on API Usage
+Helpful info for common and uncommon API use cases
+
+## Localizing Assets
+Before adding most information to a character, you'll want to localize its assets before adding the character. This ensures that the model will have been loaded on all clients and will properly sync between clients. This is especially important for Unlockable Characters
+
+Example:
+```lua
+local E_MODEL_CUSTOM_MODEL = smlua_model_util_get_id("custom_model_geo")
+local TEX_CUSTOM_ICON = get_texture_info("exclamation-icon")
+
+if _G.charSelectExists then
+    CT_CHAR = _G.charSelect.character_add(nil, nil, nil, nil, E_MODEL_CUSTOM_MODEL, nil, TEX_CUSTOM_ICON)
+end
+```
+
+## Storing Character Table Positions
+You can store a character's placement in the character table by storing `_G.charSelect.character_get_number_from_string()` to a local variable after adding the character instead of using the function every frame. (Characters will never change positions in the table once added)
+
+Examples: `local myCharPlacement = _G.charSelect.character_get_number_from_string("Custom Model")` or `myCharPlacement = _G.charSelect.character_add(nil, nil, nil, nil, nil, nil)`
+
+This can be used to easily edit your character when necessary.
+
+Example: `_G.charSelect.character_edit(myCharPlacement, nil, nil, nil, nil, nil, nil)`
+
+## Unlockable Characters
+A character can be "unlockable" by setting a condition and then running [`_G.charSelect.character_add()`](/API-doc.md#_gcharselectcharacter_add) once.
+
+Example:
+```lua
+local unlockedCharacter = false
+local unlockableCharPlacement = 0
+
+local function mario_update()
+    if unlockedCharacter == true and unlockableCharPlacement == 0 then
+        unlockableCharPlacement = _G.charSelect.character_add("Unlockable", nil, nil, nil, nil, nil, nil)
+    end
+end
+```
+This function doesn't loop due to the `unlockableCharPlacement` being set, thus only running once. (Character locations will never be under `2`)
+
+## Muted Character Voice
+A character can have a muted voice by having their input table be `nil`, This can be hooked as usual causing no voice lines to play
+
+Example: `VOICETABLE_CHAR = {nil}`
+
+## Character Movesets
+A Character can have a Moveset Linked directly by looking for if the character is in use. This can be done by seeing if the current character is the desired character, then storing a `true` or a `false` to a Player Sync Table.
+
+Example:
+```lua
+local myCharPlacement = _G.charSelect.character_get_number_from_string("Custom Model")
+
+local function mario_update(m)
+    if m.playerIndex == 0 then
+        if myCharPlacement == _G.charSelect.character_get_current_model_number() then
+            gPlayerSyncTable[m.playerIndex].charMoveset = true
+        else
+            gPlayerSyncTable[m.playerIndex].charMoveset = false
+        end
+    end
+
+    if gPlayerSyncTable[m.playerIndex].charMoveset then
+        -- Moveset Code Here
+    end
+end
+```
+
+If a character already has a command to turn on their moveset, ensure that you remove it when Character Select is Active to prevent bugs.
+```lua
+if not _G.charSelectExists then
+    hook_chat_command("custom-char", "Example", not_real_command_function)
+end
+```
