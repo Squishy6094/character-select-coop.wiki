@@ -62,7 +62,7 @@ local VOICETABLE_CHAR = {
 ```
 Refer to [SM64CoopDX's Character Sound Constants](https://github.com/djoslin0/sm64ex-coop/blob/coop/docs/lua/constants.md#enum-charactersound) for all replaceable sounds
 
-### Required Code:
+**Required Code:**
 For voice clips to work functionally, you require the following code in your script:
 ```lua
 hook_event(HOOK_CHARACTER_SOUND, function (m, sound)
