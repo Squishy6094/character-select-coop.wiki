@@ -1,11 +1,7 @@
+# Functions
+## character_add()
 
-## _G.charSelectExists
-A variable checking if the Mod is active, which is useful for preventing script errors when the mod isn't on.
-
-Example: `if not _G.charSelectExists then return end`
-
-## _G.charSelect.character_add()
-A function that Adds a Character to the Character Table, has 8 inputs:
+`_G.charSelect.character_add()` - A function that Adds a Character to the Character Table, has 8 inputs:
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
@@ -25,8 +21,8 @@ _G.charSelect.character_add("Custom Model", {"Custom Model Description", "Custom
 
 Note that any of these fields can be left as `nil`, and Character Select will fill in the field for you.
 
-## _G.charSelect.character_add_voice()
-A function that adds a voice to a character, has 2 inputs
+## character_add_voice()
+`_G.charSelect.character_add_voice()` - A function that adds a voice to a character, has 2 inputs
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
@@ -93,8 +89,8 @@ end)
 
 Examples of these can be found in the [Character Select Template](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/constants.md#enum-CharacterSound)
 
-## _G.charSelect.character_add_caps()
-A function that adds caps to a character, has 2 inputs
+## character_add_caps()
+`_G.charSelect.character_add_caps()` - A function that adds caps to a character, has 2 inputs
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
@@ -111,8 +107,8 @@ local CAPTABLE_CHAR = {
 }
 ```
 
-## _G.charSelect.character_add_celebration_star()
-A function that adds a celebration star model to a character, has 3 inputs
+## character_add_celebration_star()
+`_G.charSelect.character_add_celebration_star()` - A function that adds a celebration star model to a character, has 3 inputs
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
@@ -120,8 +116,8 @@ A function that adds a celebration star model to a character, has 3 inputs
 | Star Model | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
 | Star Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
 
-## _G.charSelect.character_edit()
-A function that Edits an Existing Character, has 1 unique input, all other inputs mimic [`_G.charSelect.character_add()`](/API-doc.md#_gcharselectcharacter_add)
+## character_edit()
+`_G.charSelect.character_edit()` - A function that Edits an Existing Character, has 1 unique input, all other inputs mimic [`_G.charSelect.character_add()`](/API-doc.md#_gcharselectcharacter_add)
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
@@ -135,8 +131,8 @@ A function that Edits an Existing Character, has 1 unique input, all other input
 | Life Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
 | Camera Scale | integer | Zooms the camera based on a multiplier (Default 1.0) | `1.2` |
 
-## _G.charSelect.character_get_current_table()
-A function that returns the Current Character's Table, can be used to get name, texture, etc.
+## character_get_current_table()
+`_G.charSelect.character_get_current_table()` - A function that returns the Current Character's Table, can be used to get name, texture, etc.
 
 Returns the following:
 | Variable | Type | Extra Info | Example |
@@ -154,37 +150,37 @@ Returns the following:
 
 Usage Example: `_G.charSelect.character_get_current_table().name` or `currCharInfo = _G.charSelect.character_get_current_table()`
 
-## _G.charSelect.character_get_current_number()
-A function that returns the Current Character's Number (integer) in the Character Table
+## character_get_current_number()
+`_G.charSelect.character_get_current_number()` - A function that returns the Current Character's Number (integer) in the Character Table
 
-## _G.charSelect.character_get_number_from_string()
-A function that returns the Current Character's Number (integer) in the Character Table based on the Input
+## character_get_number_from_string()
+`_G.charSelect.character_get_number_from_string()` - A function that returns the Current Character's Number (integer) in the Character Table based on the Input
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
 | Name | string | Character's Name you're Searching for | `"Custom Model"` |
 
-## _G.charSelect.header_set_texture()
-A function that sets the Header Texture for the Character Select Menu
+## header_set_texture()
+`_G.charSelect.header_set_texture()` - A function that sets the Header Texture for the Character Select Menu
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
 | Header Texture | string | Texture of the Header you're using | `get_texture_info("char-select-text")` |
 
-## _G.charSelect.version_get()
-A function that returns the current version of the mod in string format
+## version_get()
+`_G.charSelect.version_get()` - A function that returns the current version of the mod in string format
 
-## _G.charSelect.is_menu_open()
-A function that returns either True or False if the Menu is Open or not.
+## is_menu_open()
+`_G.charSelect.is_menu_open()` - A function that returns either True or False if the Menu is Open or not.
 
-## _G.charSelect.is_options_open()
-A function that returns either True or False if the Menu Options is Open or not.
+## is_options_open()
+`_G.charSelect.is_options_open()` - A function that returns either True or False if the Menu Options is Open or not.
 
-## _G.charSelect.get_menu_color()
-A function that returns the current menu color in table form `{r, g, b}`
+## get_menu_color()
+`_G.charSelect.get_menu_color()` - A function that returns the current menu color in table form `{r, g, b}`
 
-## _G.charSelect.get_options_status()
-A function that returns the status of an inputted value relative to the option table
+## get_options_status()
+`_G.charSelect.get_options_status()` - A function that returns the status of an inputted value relative to the option table
 
 Inputs can be the following:
 ```
@@ -197,25 +193,32 @@ _G.charSelect.optionTableRef.localModels = 6
 _G.charSelect.optionTableRef.debugInfo = 7
 _G.charSelect.optionTableRef.resetSaveData = 8
 ```
-## _G.charSelect.character_get_voice()
-Returns the current character's Voicetable, Primarily when hooking a character's voice
+## character_get_voice()
+`_G.charSelect.character_get_voice()` - Returns the current character's Voicetable, Primarily when hooking a character's voice
 
-## _G.charSelect.character_get_life_icon()
-Returns a Character's Icon from the Local Index based on the Input
-
+## character_get_life_icon()
+`_G.charSelect.character_get_voice()` - Returns a Character's Icon from the Local Index based on the Input
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
 | Local Index | integer | Local Index of the Player you want to get an Icon from | `1` |
 
-## _G.charSelect.voice
-Both `_G.charSelect.voice.sound()` and `_G.charSelect.voice.snore()` are used to hook sound functionalities into other mods, allowing Character Select to access sounds from Packs. Both functions have no real use case outside of doing this.
+# Variables/Tables
+## charSelectExists
+`_G.charSelectExists` - A variable checking if Character Select is active, which is useful for preventing script errors when the mod isn't on.
 
-## _G.charSelect.controller
-Use this to access controller input while the menu is open.
+Example: `if not _G.charSelectExists then return end`
 
-## _G.charSelect.hook_allow_menu_open()
-A function that allows you to hook a function to prevent the menu from opening.
+## voice
+`_G.charSelect.voice` - Both `_G.charSelect.voice.sound()` and `_G.charSelect.voice.snore()` are used to hook sound functionalities into other mods, allowing Character Select to access sounds from Packs. Both functions have no real use case outside of doing this.
+
+## controller
+`_G.charSelect.controller` - Used to access controller inputs while the menu is open, functions similarly to `gMarioStates[0].controller`.
+
+# Hooks
+
+## hook_allow_menu_open()
+`_G.charSelect.hook_allow_menu_open()` - A function that allows you to hook a function to prevent the menu from opening.
 
 Provide a function you'd like to hook as an argument.
 
@@ -232,8 +235,8 @@ end
 _G.charSelect.hook_allow_menu_open(allow_menu)
 ```
 
-## _G.charSelect.hook_render_in_menu()
-A function that allows you to hook a function to render HUD elements behind transitions and the options menu.
+## hook_render_in_menu()
+`_G.charSelect.hook_render_in_menu()` - A function that allows you to hook a function to render HUD elements behind transitions and the options menu.
 
 Provide a function you'd like to hook as an argument.
 
