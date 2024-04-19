@@ -24,6 +24,21 @@ _G.charSelect.character_add("Custom Model", {"Custom Model Description", "Custom
 
 Note that any of these fields can be left as `nil`, and Character Select will fill in the field for you.
 
+## character_edit
+`_G.charSelect.character_edit()` - A function that Edits an Existing Character, has 1 unique input, all other inputs mimic [`_G.charSelect.character_add()`](/API-doc.md#_gcharselectcharacter_add)
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Original Character Number | integer | The number/table position of the Character you want to edit, this can be found using `_G.charSelect.character_get_number_from_string()` or making a variable equal `_G.charSelect.character_add()` | `_G.charSelect.character_get_number_from_string("Custom Model")` |
+| Name | string | Save Name will not contain Special Characters | `"Custom Model"` |
+| Description | table/string | Table containing Strings (For manually managing lines) or a single String (Will automatically split into lines) | `{"Custom Description", "Custom Description"}` or `"Custom Description Custom Description"` |
+| Credit | string |  | `"Custom Model Creator"` |
+| Color | table | Table containing variables `r`, `g`, and `b`. Colors use Decimal Format | `{r = 255, g = 150, b = 150}` |
+| Model Info | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
+| Forced Character | CharacterType | Character Type, Inputs can be `CT_MARIO`, `CT_LUIGI`, `CT_TOAD`, `CT_WALUIGI`, `CT_WARIO` | `CT_MARIO` |
+| Life Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
+| Camera Scale | integer | Zooms the camera based on a multiplier (Default 1.0) | `1.2` |
+
 ## character_add_voice
 `_G.charSelect.character_add_voice()` - A function that adds a voice to a character, has 2 inputs
 
@@ -63,7 +78,7 @@ local VOICETABLE_CHAR = {
     [CHAR_SOUND_YAWNING] = 'NES-Pause.ogg',
 }
 ```
-Refer to [SM64CoopDX's Character Sound Constants](https://github.com/djoslin0/sm64ex-coop/blob/coop/docs/lua/constants.md#enum-charactersound) for all replaceable sounds
+Refer to [SM64CoopDX's Character Sound Constants](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/constants.md#enum-CharacterSound) for all replaceable sounds
 
 **Required Code:**
 For voice clips to work functionally, you require the following code in your script:
@@ -90,15 +105,15 @@ hook_event(HOOK_MARIO_UPDATE, function (m)
 end)
 ```
 
-Examples of these can be found in the [Character Select Template](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/constants.md#enum-CharacterSound)
-
+Examples of these can be found in the [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip
+)
 ## character_add_caps
 `_G.charSelect.character_add_caps()` - A function that adds caps to a character, has 2 inputs
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
 | Model Info | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
-| Cap Table | table | A Table with your Character's Cap Models (Table Shown Below) | `capModels` |
+| Cap Table | table | A Table with your Character's Cap Models (Table Shown Below) | `CAPTABLE_CHAR` |
 
 Table Example:
 ```lua
@@ -119,20 +134,30 @@ local CAPTABLE_CHAR = {
 | Star Model | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
 | Star Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
 
-## character_edit
-`_G.charSelect.character_edit()` - A function that Edits an Existing Character, has 1 unique input, all other inputs mimic [`_G.charSelect.character_add()`](/API-doc.md#_gcharselectcharacter_add)
+## character_add_palette_preset
+`_G.charSelect.character_add_palette_preset()` - A function that adds a preset palette to a character, has 2 inputs
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
-| Original Character Number | integer | The number/table position of the Character you want to edit, this can be found using `_G.charSelect.character_get_number_from_string()` or making a variable equal `_G.charSelect.character_add()` | `_G.charSelect.character_get_number_from_string("Custom Model")` |
-| Name | string | Save Name will not contain Special Characters | `"Custom Model"` |
-| Description | table/string | Table containing Strings (For manually managing lines) or a single String (Will automatically split into lines) | `{"Custom Description", "Custom Description"}` or `"Custom Description Custom Description"` |
-| Credit | string |  | `"Custom Model Creator"` |
-| Color | table | Table containing variables `r`, `g`, and `b`. Colors use Decimal Format | `{r = 255, g = 150, b = 150}` |
 | Model Info | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
-| Forced Character | CharacterType | Character Type, Inputs can be `CT_MARIO`, `CT_LUIGI`, `CT_TOAD`, `CT_WALUIGI`, `CT_WARIO` | `CT_MARIO` |
-| Life Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
-| Camera Scale | integer | Zooms the camera based on a multiplier (Default 1.0) | `1.2` |
+| Palette Table | table | A Table with your Character's Palette (Table Shown Below) | `PALETTE_CHAR` |
+
+Table Example:
+```lua
+local PALETTE_CHAR = {
+    [PANTS]  = {r = 0x00, g = 0x00, b = 0xff},
+    [SHIRT]  = {r = 0xff, g = 0x00, b = 0x00},
+    [GLOVES] = {r = 0xff, g = 0xff, b = 0xff},
+    [SHOES]  = {r = 0x72, g = 0x1c, b = 0x0e},
+    [HAIR]   = {r = 0x73, g = 0x06, b = 0x00},
+    [SKIN]   = {r = 0xfe, g = 0xc1, b = 0x79},
+    [CAP]    = {r = 0xff, g = 0x00, b = 0x00},
+}
+```
+
+Strings can also be used rather than RGB tables
+
+Example: `[PANTS]  = "0000ff",`
 
 ## character_get_current_table
 `_G.charSelect.character_get_current_table()` - A function that returns the Current Character's Table, can be used to get name, texture, etc.
@@ -156,12 +181,32 @@ Usage Example: `_G.charSelect.character_get_current_table().name` or `currCharIn
 ## character_get_current_number
 `_G.charSelect.character_get_current_number()` - A function that returns the Current Character's Number (integer) in the Character Table
 
+Note: To avoid confusion, the previous function name `character_get_current_model_number` was depreciated as it's functionality was unclear.
+
 ## character_get_number_from_string
 `_G.charSelect.character_get_number_from_string()` - A function that returns the Current Character's Number (integer) in the Character Table based on the Input
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
 | Name | string | Character's Name you're Searching for | `"Custom Model"` |
+
+## character_get_voice
+`_G.charSelect.character_get_voice()` - Returns the current character's Voicetable, Primarily when hooking a character's voice
+
+## character_get_life_icon
+`_G.charSelect.character_get_life_icon()` - Returns a Character's Life Icon from the Local Index based on the Input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Local Index | integer | Local Index of the Player you want to get an Icon from | `1` |
+
+
+## character_get_star_icon
+`_G.charSelect.character_get_star_icon()` - Returns a Character's Star Icon from the Local Index based on the Input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Local Index | integer | Local Index of the Player you want to get an Icon from | `1` |
 
 ## header_set_texture
 `_G.charSelect.header_set_texture()` - A function that sets the Header Texture for the Character Select Menu
@@ -175,6 +220,13 @@ Usage Example: `_G.charSelect.character_get_current_table().name` or `currCharIn
 
 ## is_menu_open
 `_G.charSelect.is_menu_open()` - A function that returns either True or False if the Menu is Open or not.
+
+## set_menu_open
+`_G.charSelect.set_menu_open()` - A function that either opens or closes the menu, has 1 input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Menu Open | boolean/nil | True/False weather you want the menu Open/Closed (nil will act as true) | `true` |
 
 ## is_options_open
 `_G.charSelect.is_options_open()` - A function that returns either True or False if the Menu Options is Open or not.
@@ -196,15 +248,6 @@ _G.charSelect.optionTableRef.localModels = 6
 _G.charSelect.optionTableRef.debugInfo = 7
 _G.charSelect.optionTableRef.resetSaveData = 8
 ```
-## character_get_voice
-`_G.charSelect.character_get_voice()` - Returns the current character's Voicetable, Primarily when hooking a character's voice
-
-## character_get_life_icon
-`_G.charSelect.character_get_voice()` - Returns a Character's Icon from the Local Index based on the Input
-
-| Variable Name | Valid Input Types | Extra Info | Example |
-| ------------- | ------------ | ---------- | ------- |
-| Local Index | integer | Local Index of the Player you want to get an Icon from | `1` |
 
 # Variables/Tables
 ## charSelectExists
