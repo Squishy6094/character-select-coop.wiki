@@ -11,7 +11,7 @@ We highly recommend messing around with our [Character Select Template](https://
 | Name | string | Save Name will not contain Special Characters | `"Custom Model"` |
 | Description | table/string | Table containing Strings (For manually managing lines) or a single String (Will automatically split into lines) | `{"Custom Description", "Custom Description"}` or `"Custom Description Custom Description"` |
 | Credit | string |  | `"Custom Model Creator"` |
-| Color | table | Table containing variables `r`, `g`, and `b`. Colors use Decimal Format | `{r = 255, g = 150, b = 150}` |
+| Color | color/table/string/nil | Table containing variables `r`, `g`, and `b` or string containing hex values | `{r = 255, g = 150, b = 150}` or `"ff9696"` |
 | Model Info | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
 | Forced Character | CharacterType | Character Type, Inputs can be `CT_MARIO`, `CT_LUIGI`, `CT_TOAD`, `CT_WALUIGI`, `CT_WARIO` | `CT_MARIO` |
 | Life Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
@@ -33,7 +33,7 @@ Note that any of these fields can be left as `nil`, and Character Select will fi
 | Name | string | Save Name will not contain Special Characters | `"Custom Model"` |
 | Description | table/string | Table containing Strings (For manually managing lines) or a single String (Will automatically split into lines) | `{"Custom Description", "Custom Description"}` or `"Custom Description Custom Description"` |
 | Credit | string |  | `"Custom Model Creator"` |
-| Color | table | Table containing variables `r`, `g`, and `b`. Colors use Decimal Format | `{r = 255, g = 150, b = 150}` |
+| Color | color/table/string/nil | Table containing variables `r`, `g`, and `b` or string containing hex values | `{r = 255, g = 150, b = 150}` or `"ff9696"` | `{r = 255, g = 150, b = 150}` |
 | Model Info | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
 | Forced Character | CharacterType | Character Type, Inputs can be `CT_MARIO`, `CT_LUIGI`, `CT_TOAD`, `CT_WALUIGI`, `CT_WARIO` | `CT_MARIO` |
 | Life Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
