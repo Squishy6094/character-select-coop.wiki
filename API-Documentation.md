@@ -181,7 +181,7 @@ Usage Example: `_G.charSelect.character_get_current_table().name` or `currCharIn
 ## character_get_current_number
 `_G.charSelect.character_get_current_number()` - A function that returns the Current Character's Number (integer) in the Character Table
 
-Note: To avoid confusion, the previous function name `character_get_current_model_number` was depreciated as it's functionality was unclear.
+Note: To avoid confusion, the previous function name `character_get_current_number` was depreciated as it's functionality was unclear.
 
 ## character_get_number_from_string
 `_G.charSelect.character_get_number_from_string()` - A function that returns the Current Character's Number (integer) in the Character Table based on the Input
@@ -352,7 +352,7 @@ local myCharPlacement = _G.charSelect.character_get_number_from_string("Custom M
 
 local function mario_update(m)
     if m.playerIndex == 0 then
-        if myCharPlacement == _G.charSelect.character_get_current_model_number() then
+        if myCharPlacement == _G.charSelect.character_get_current_number() then
             gPlayerSyncTable[m.playerIndex].charMoveset = true
         else
             gPlayerSyncTable[m.playerIndex].charMoveset = false
