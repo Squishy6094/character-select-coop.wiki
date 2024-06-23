@@ -130,9 +130,42 @@ local CAPTABLE_CHAR = {
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
-| Model Info | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
+| Character Number | integer | The number/table position of the Character you want to set, this can be found using `_G.charSelect.character_get_number_from_string()` or making a variable equal `_G.charSelect.character_add()` | `_G.charSelect.character_get_number_from_string("Custom Model")` |
 | Star Model | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
 | Star Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
+
+## character_add_health_meter
+`_G.charSelect.character_add_health_meter()` - A function that adds health meter textures to a character, has 2 inputs
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Model Info | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
+| Health Texture Table | table | A Table with your Character's Health Textures (Table Shown Below) | `HEALTH_METER_CHAR` |
+
+```lua
+local HEALTH_METER_CHAR= {
+    label = {
+        left = get_texture_info("hp-back-left"),
+        right = get_texture_info("hp-back-right"),
+    },
+    pie = {
+        [1] = get_texture_info("hp-pie-1"),
+        [2] = get_texture_info("hp-pie-2"),
+        [3] = get_texture_info("hp-pie-3"),
+        [4] = get_texture_info("hp-pie-4"),
+        [5] = get_texture_info("hp-pie-5"),
+        [6] = get_texture_info("hp-pie-6"),
+        [7] = get_texture_info("hp-pie-7"),
+        [8] = get_texture_info("hp-pie-8"),
+    }
+}
+```
+
+This method is restricted to the default meter format, you can refer to the Disassembled sections in the image below for how to format your health meter ([Spriters Resource Page](https://www.spriters-resource.com/fullview/6841/))
+
+<p align=center> <img src="https://www.spriters-resource.com/resources/sheets/7/6841.png?updated=1595395218" width="720"> </p>
+
+Note: If a texture name is repeated across multiple mods then `get_texture_info` will pull the latest loaded, ensure you rename your textures to accommodate for your character
 
 ## character_add_palette_preset
 `_G.charSelect.character_add_palette_preset()` - A function that adds a preset palette to a character, has 2 inputs
@@ -182,6 +215,15 @@ Usage Example: `_G.charSelect.character_get_current_table().name` or `currCharIn
 `_G.charSelect.character_get_current_number()` - A function that returns the Current Character's Number (integer) in the Character Table
 
 Note: To avoid confusion, the previous function name `character_get_current_number` was depreciated as it's functionality was unclear.
+
+## character_set_current_number
+`_G.charSelect.character_get_current_number()` - A function that sets the Current Character's Number (integer) from the Character Table, has 1 input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Character Number | integer | The number/table position of the Character you want to set, this can be found using `_G.charSelect.character_get_number_from_string()` or making a variable equal `_G.charSelect.character_add()` | `_G.charSelect.character_get_number_from_string("Custom Model")` |
+
+Note: Repetitive use of this function will disable scrolling in the Character Select Menu to reduce visual jank, ensure this function is only used for 1 frame if you do not wish to lock out scrolling
 
 ## character_get_number_from_string
 `_G.charSelect.character_get_number_from_string()` - A function that returns the Current Character's Number (integer) in the Character Table based on the Input
@@ -234,6 +276,44 @@ Note: To avoid confusion, the previous function name `character_get_current_numb
 ## get_menu_color
 `_G.charSelect.get_menu_color()` - A function that returns the current menu color in table form `{r, g, b}`
 
+## add_option
+`_G.charSelect.get_options_status()` - A function that adds an option to the In-Menu Options, has 6 inputs
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Name | string |  | `"Custom Toggle"` |
+| Default Toggle | integer/nil | What number the toggle should default to (Toggles start at 0 (Off), Defaults to 0) | `1` |
+| Max Toggle | integer/nil | What number should the toggle max out at (Defaults to 1) | `2` |
+| Toggle Names | table/nil | Table containing name strings for each possible setting (Defaults to {"Off", "On"})| `{"Off", "Half On", "On"}` |
+| Description  | table/nil | A table of strings similar to Characters | {"This toggle allows your", "character to feel everything."} |
+| Save | boolean/nil | Sets if toggles save data automatically (Defaults to true) | `false` |\
+
+## get_option
+`_G.charSelect.get_option()` - A function that returns an options data
+
+Inputs can be the following:
+```
+_G.charSelect.optionTableRef.openInputs = 1
+_G.charSelect.optionTableRef.notification = 2
+_G.charSelect.optionTableRef.menuColor = 3
+_G.charSelect.optionTableRef.anims = 4
+_G.charSelect.optionTableRef.inputLatency = 5
+_G.charSelect.optionTableRef.localModels = 6
+_G.charSelect.optionTableRef.debugInfo = 7
+_G.charSelect.optionTableRef.resetSaveData = 8
+```
+
+Returns the following:
+| Variable | Type | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| name | string |  | `"Open Binds"` |
+| toggle | integer | Current status of to option (alternatively can use `get_options_status`) | 1 |
+| toggleSaveName | string | String for saving the toggle to mod storage | `"MenuInput"`|
+| toggleDefault | integer | The default status of the toggle when first loading Character Select | `1` |
+| toggleMax | integer | The maximum the option can toggle to before looping | `2` |
+| toggleNames | table | A table of each toggle's name | `{"None", "Z (Pause Menu)", ommActive and "D-pad Down + R" or "D-pad Down"}` |
+| description | table | A table of strings for each line of an option's description | `{"Sets a Bind to Open the Menu", "rather than using the command."}` |
+
 ## get_options_status
 `_G.charSelect.get_options_status()` - A function that returns the status of an inputted value relative to the option table
 
@@ -282,16 +362,19 @@ _G.charSelect.hook_allow_menu_open(allow_menu)
 ```
 
 ## hook_render_in_menu
-`_G.charSelect.hook_render_in_menu()` - A function that allows you to hook a function to render HUD elements behind transitions and the options menu.
+`_G.charSelect.hook_render_in_menu()` - A function that allows you to hook a function to render HUD elements behind transitions, has 2 inputs
 
-Provide a function you'd like to hook as an argument.
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Function | function | A function that will be hooked to render inside the menu (Example Below) | `render_in_menu` |
+| Render Behind Text | boolean/nil | Sets weather the function will render before text and borders | `true` |
 
 Example:
 ```lua
 function render_in_menu()
     djui_hud_set_resolution(RESOLUTION_N64)
     djui_hud_set_font(FONT_MENU)
-    djui_hud_print_text("API Documentation", 10, 10, 1, 1)
+    djui_hud_print_text("API Documentation", 10, 10, 1)
 end
 
 _G.charSelect.hook_render_in_menu(render_in_menu)
