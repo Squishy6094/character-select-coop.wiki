@@ -286,22 +286,17 @@ Note: Repetitive use of this function will disable scrolling in the Character Se
 | Max Toggle | integer/nil | What number should the toggle max out at (Defaults to 1) | `2` |
 | Toggle Names | table/nil | Table containing name strings for each possible setting (Defaults to {"Off", "On"})| `{"Off", "Half On", "On"}` |
 | Description  | table/nil | A table of strings similar to Characters | {"This toggle allows your", "character to feel everything."} |
-| Save | boolean/nil | Sets if toggles save data automatically (Defaults to true) | `false` |\
+| Save | boolean/nil | Sets if toggles save data automatically (Defaults to true) | `false` |
+
+Returns the Option Position
 
 ## get_option
 `_G.charSelect.get_option()` - A function that returns an options data
 
-Inputs can be the following:
-```
-_G.charSelect.optionTableRef.openInputs = 1
-_G.charSelect.optionTableRef.notification = 2
-_G.charSelect.optionTableRef.menuColor = 3
-_G.charSelect.optionTableRef.anims = 4
-_G.charSelect.optionTableRef.inputLatency = 5
-_G.charSelect.optionTableRef.localModels = 6
-_G.charSelect.optionTableRef.debugInfo = 7
-_G.charSelect.optionTableRef.resetSaveData = 8
-```
+Inputs:
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Table Number | integer | The option number you want to get | [Option Table Ref](#optiontableref) |
 
 Returns the following:
 | Variable | Type | Extra Info | Example |
@@ -317,17 +312,17 @@ Returns the following:
 ## get_options_status
 `_G.charSelect.get_options_status()` - A function that returns the status of an inputted value relative to the option table
 
-Inputs can be the following:
-```
-_G.charSelect.optionTableRef.openInputs = 1
-_G.charSelect.optionTableRef.notification = 2
-_G.charSelect.optionTableRef.menuColor = 3
-_G.charSelect.optionTableRef.anims = 4
-_G.charSelect.optionTableRef.inputLatency = 5
-_G.charSelect.optionTableRef.localModels = 6
-_G.charSelect.optionTableRef.debugInfo = 7
-_G.charSelect.optionTableRef.resetSaveData = 8
-```
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Table Number | integer | The option number you want to get | [Option Table Ref](#optiontableref) |
+
+## set_options_status
+`_G.charSelect.set_options_status()` - A function that sets the status of an inputted value, has 2 inputs
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Table Number | integer | The option number you want to set | [Option Table Ref](#optiontableref) |
+| Toggle | integer | What number the toggle should be set to | `0` |
 
 # Variables/Tables
 ## charSelectExists
@@ -340,6 +335,20 @@ Example: `if not _G.charSelectExists then return end`
 
 ## controller
 `_G.charSelect.controller` - Used to access controller inputs while the menu is open, functions similarly to `gMarioStates[0].controller`.
+
+## optionTableRef
+`_G.charSelect.optionTableRef` - Used to access option table positions
+
+```
+_G.charSelect.optionTableRef.openInputs = 1
+_G.charSelect.optionTableRef.notification = 2
+_G.charSelect.optionTableRef.menuColor = 3
+_G.charSelect.optionTableRef.anims = 4
+_G.charSelect.optionTableRef.inputLatency = 5
+_G.charSelect.optionTableRef.localModels = 6
+_G.charSelect.optionTableRef.debugInfo = 7
+_G.charSelect.optionTableRef.resetSaveData = 8
+```
 
 # Hooks
 
