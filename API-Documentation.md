@@ -141,7 +141,7 @@ local CAPTABLE_CHAR = {
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
-| Model Info | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
+| Character Number | integer | The number/table position of the Character you want to add a meter to, this can be found using `_G.charSelect.character_get_number_from_string()` or making a variable equal `_G.charSelect.character_add()` | 
 | Health Texture Table | table | A Table with your Character's Health Textures (Table Shown Below) | `HEALTH_METER_CHAR` |
 
 ```lua
