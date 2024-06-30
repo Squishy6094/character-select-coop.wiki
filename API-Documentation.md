@@ -16,6 +16,7 @@ We highly recommend messing around with our [Character Select Template](https://
 | Forced Character | CharacterType | Character Type, Inputs can be `CT_MARIO`, `CT_LUIGI`, `CT_TOAD`, `CT_WALUIGI`, `CT_WARIO` | `CT_MARIO` |
 | Life Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
 | Camera Scale | integer | Zooms the camera based on a multiplier (Default 1.0) | `1.2` |
+| Offset | integer | Raises a character vertically (Defaults to 25 if forceChar is 25) | `20` |
 
 **Full Example:**
 ```lua
@@ -38,6 +39,7 @@ Note that any of these fields can be left as `nil`, and Character Select will fi
 | Forced Character | CharacterType | Character Type, Inputs can be `CT_MARIO`, `CT_LUIGI`, `CT_TOAD`, `CT_WALUIGI`, `CT_WARIO` | `CT_MARIO` |
 | Life Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
 | Camera Scale | integer | Zooms the camera based on a multiplier (Default 1.0) | `1.2` |
+| Offset | integer | Raises a character vertically | `20` |
 
 ## character_add_voice
 `_G.charSelect.character_add_voice()` - A function that adds a voice to a character, has 2 inputs
