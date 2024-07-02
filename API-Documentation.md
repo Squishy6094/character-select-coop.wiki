@@ -132,7 +132,7 @@ local CAPTABLE_CHAR = {
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
-| Character Number | integer | The number/table position of the Character you want to set, this can be found using `_G.charSelect.character_get_number_from_string()` or making a variable equal `_G.charSelect.character_add()` | `_G.charSelect.character_get_number_from_string("Custom Model")` |
+| Model Info | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
 | Star Model | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` | `smlua_model_util_get_id("armature_geo")` |
 | Star Icon | TextureInfo | Texture Information Received from `get_texture_info()` | `get_texture_info("armature_icon")` |
 
