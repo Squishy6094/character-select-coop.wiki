@@ -549,6 +549,29 @@ Returns the following:
 | Table Number | integer | The option number you want to set | [Option Table Ref](#optiontableref) |
 | Toggle | integer | What number the toggle should be set to | `0` |
 
+## credit_add
+`_G.charSelect.credit_add()` - A function that adds credits to the credits table featured in the options, has 3 inputs
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Mod Name | string | The name of your Character Pack | "Character Select Template" |
+| Credit To | string | The person you want to credit | "Me" |
+| Credit For | string | What the person did for your pack | "Codering" |
+
+## restrict_palettes
+`_G.charSelect.restrict_palettes()` - A function that will restrict/unrestrict usage of Preset Palettes, has 1 input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| restrict | bool|nil | If you want to restrict Preset Palettes, defaults to `true`| true |
+
+## restrict_movesets
+`_G.charSelect.restrict_movesets()` - A function that will restrict/unrestrict usage of Custom Movesets, has 1 input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| restrict | bool|nil | If you want to restrict Custom Movesets, defaults to `true`| true |
+
 # Variables/Tables
 ## charSelectExists
 `_G.charSelectExists` - A variable checking if Character Select is active, which is useful for preventing script errors when the mod isn't on.
