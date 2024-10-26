@@ -554,23 +554,30 @@ Returns the following:
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
-| Mod Name | string | The name of your Character Pack | "Character Select Template" |
-| Credit To | string | The person you want to credit | "Me" |
-| Credit For | string | What the person did for your pack | "Codering" |
+| Mod Name | string | The name of your Character Pack | `"Character Select Template"` |
+| Credit To | string | The person you want to credit | `"Me"` |
+| Credit For | string | What the person did for your pack | `"Codering"` |
 
 ## restrict_palettes
 `_G.charSelect.restrict_palettes()` - A function that will restrict/unrestrict usage of Preset Palettes, has 1 input
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
-| restrict | bool|nil | If you want to restrict Preset Palettes, defaults to `true`| true |
+| restrict | bool/nil | If you want to restrict Preset Palettes, defaults to `true`| `true` |
 
 ## restrict_movesets
 `_G.charSelect.restrict_movesets()` - A function that will restrict/unrestrict usage of Custom Movesets, has 1 input
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
-| restrict | bool|nil | If you want to restrict Custom Movesets, defaults to `true`| true |
+| restrict | bool/nil | If you want to restrict Custom Movesets, defaults to `true`| `true` |
+
+## dialog_set_replace_name
+`_G.charSelect.dialog_set_replace_name()` - A function that sets what Name to replace in dialog, has 1 input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| name | string | Name to replace in dialog | `"Luigi"` |
 
 # Variables/Tables
 ## charSelectExists
@@ -637,6 +644,40 @@ end
 _G.charSelect.hook_render_in_menu(render_in_menu)
 ```
 
+## character_hook_moveset
+`_G.charSelect.character_hook_moveset()` - A function that allows you to hook a function to update a player when they're playing as a specific character, has 3 inputs
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Original Character Number | integer | The number/table position of the Character you want to edit, this can be found using `_G.charSelect.character_get_number_from_string()` or making a variable equal `_G.charSelect.character_add()` | `_G.charSelect.character_get_number_from_string("Custom Model")` |
+| Event Hook | LuaHookedEventType/integer | The type of update method to use out of a list of supported hooks below | `HOOK_MARIO_UPDATE` |
+| Function | function | A function that will be hooked to update when playing as a character | `rosalina_update` |
+
+Supported Hooks:
+```lua
+HOOK_MARIO_UPDATE
+HOOK_BEFORE_MARIO_UPDATE
+HOOK_BEFORE_PHYS_STEP
+HOOK_ALLOW_PVP_ATTACK
+HOOK_ON_PVP_ATTACK
+HOOK_ON_INTERACT
+HOOK_ALLOW_INTERACT
+HOOK_ON_SET_MARIO_ACTION
+HOOK_BEFORE_SET_MARIO_ACTION
+HOOK_ON_DEATH
+HOOK_ON_HUD_RENDER
+HOOK_ON_HUD_RENDER_BEHIND
+```
+
+Example:
+```lua
+function mario_update(m)
+    m.vel.y = 10
+end
+
+_G.charSelect.character_hook_moveset(1, HOOK_MARIO_UPDATE, mario_update)
+```
+
 # Tips on API Usage
 Helpful info for common and uncommon API use cases
 
@@ -682,32 +723,3 @@ This function doesn't loop due to the `unlockableCharPlacement` being set, thus 
 A character can have a muted voice by having their input table be `nil`, This can be hooked as usual causing no voice lines to play
 
 Example: `VOICETABLE_CHAR = {nil}`
-
-## Character Movesets
-A Character can have a Moveset Linked directly by looking for if the character is in use. This can be done by seeing if the current character is the desired character, then storing a `true` or a `false` to a Player Sync Table.
-
-Example:
-```lua
-local myCharPlacement = _G.charSelect.character_get_number_from_string("Custom Model")
-
-local function mario_update(m)
-    if m.playerIndex == 0 then
-        if myCharPlacement == _G.charSelect.character_get_current_number() then
-            gPlayerSyncTable[m.playerIndex].charMoveset = true
-        else
-            gPlayerSyncTable[m.playerIndex].charMoveset = false
-        end
-    end
-
-    if gPlayerSyncTable[m.playerIndex].charMoveset then
-        -- Moveset Code Here
-    end
-end
-```
-
-If a character already has a command to turn on their moveset, ensure that you remove it when Character Select is Active to prevent bugs.
-```lua
-if not _G.charSelectExists then
-    hook_chat_command("custom-char", "Example", not_real_command_function)
-end
-```
