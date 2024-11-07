@@ -475,6 +475,15 @@ Note: Repetitive use of this function will disable scrolling in the Character Se
 | ------------- | ------------ | ---------- | ------- |
 | Local Index | integer | Local Index of the Player you want to get an Icon from | `1` |
 
+## character_set_locked
+`_G.charSelect.character_set_locked()` - Sets if a specific character is playable
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Character Number | integer | The number/table position of the Character you want to lock, this can be found using `_G.charSelect.character_get_number_from_string()` or making a variable equal `_G.charSelect.character_add()` | `_G.charSelect.character_get_number_from_string("Custom Model")` |
+| Unlock Condition | function/bool/nil | Sets the character back to playable, if true is returned | ```lua function () return true end ```
+| Notify | bool/nil | Sets if Character Select should send a notification when the character is unlocked (Defaults to `true`) | `false` |
+
 ## header_set_texture
 `_G.charSelect.header_set_texture()` - A function that sets the Header Texture for the Character Select Menu
 
