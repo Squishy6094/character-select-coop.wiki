@@ -614,6 +614,9 @@ _G.charSelect.optionTableRef.debugInfo = 7
 _G.charSelect.optionTableRef.resetSaveData = 8
 ```
 
+## enablePlayerList
+`_G.charSelect.enablePlayerList` - A variable that enables the playerlist and modlist, set it to `false` to disable them.
+
 # Hooks
 
 ## hook_allow_menu_open
