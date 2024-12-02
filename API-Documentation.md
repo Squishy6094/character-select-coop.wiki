@@ -645,6 +645,13 @@ Returns the following:
 | ------------- | ------------ | ---------- | ------- |
 | restrict | bool/nil | If you want to restrict Custom Movesets, defaults to `true`| `true` |
 
+## update_preset_palette
+`_G.charSelect.update_preset_palette()` - A function that sets a network player's override palette to their respective Character Select Preset Palette, has 1 input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Network Player | NetworkPlayer | The Network Player table of the player you want to update | `gNetworkPlayer[0]` |
+
 ## dialog_set_replace_name
 `_G.charSelect.dialog_set_replace_name()` - A function that sets what Name to replace in dialog, has 1 input
 
