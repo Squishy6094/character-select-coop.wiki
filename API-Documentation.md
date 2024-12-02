@@ -529,6 +529,16 @@ Note: Repetitive use of this function will disable scrolling in the Character Se
 ## version_get
 `_G.charSelect.version_get()` - A function that returns the current version of the mod in string format
 
+## version_get_full
+`_G.charSelect.version_get_full()` - A function that returns the following in table format:
+
+| Variable Name | Valid Input Types | Extra Info |
+| ------------- | ------------ | ---------- |
+| API | integer | Version of the API, if an overhaul of the API ever happens, this will change from `1`|
+| Major Version | integer | Major Version of Character Select , this changes any time a major update is made |
+| Minor Version | integer | Minor Version of Character Select , this changes any time a minor update is made |
+| In-dev | boolean | Weather the current version is In Development, This will be false in any release of CS |
+
 ## is_menu_open
 `_G.charSelect.is_menu_open()` - A function that returns either True or False if the Menu is Open or not.
 
