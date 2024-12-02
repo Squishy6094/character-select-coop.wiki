@@ -465,7 +465,7 @@ Returns the following:
 | color | table | Table containing variables `r`, `g`, and `b`. Colors use Decimal Format | `{r = 255, g = 150, b = 150}` |
 | model | ModelExtendedId | Model Information Received from `smlua_model_util_get_id()` |  |
 | forceChar | CharacterType | Character Type, Inputs can be `CT_MARIO`, `CT_LUIGI`, `CT_TOAD`, `CT_WALUIGI`, `CT_WARIO` | `CT_MARIO` |
-| lifeIcon | TextureInfo | Texture Information Received from `get_texture_info()` |  |
+| lifeIcon | TextureInfo/string | Texture Information Received from `get_texture_info()`, or a single letter. | `?` |
 | starIcon | TextureInfo | Texture Information Received from `get_texture_info()` |  |
 | camscale | integer | Zooms the camera based on a multiplier (Default 1.0) | `1.2` |
 
