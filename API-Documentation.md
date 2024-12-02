@@ -502,13 +502,32 @@ Note: Repetitive use of this function will disable scrolling in the Character Se
 | ------------- | ------------ | ---------- | ------- |
 | Local Index | integer | Local Index of the Player you want to get an Icon from | `1` |
 
+## character_render_life_icon
+`_G.charSelect.character_render_life_icon()` - A function that renders a life icon to the screen based on the input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Local Index | integer | Local Index of the Player you want to render the Icon of | `1` |
+| x | integer | The x position of the icon on screen | `20` |
+| y | integer | The y position of the icon on screen | `10` |
+| scale | integer | The scale of the icon on screen | `2` |
 
 ## character_get_star_icon
 `_G.charSelect.character_get_star_icon()` - Returns a Character's Star Icon from the Local Index based on the Input
 
 | Variable Name | Valid Input Types | Extra Info | Example |
 | ------------- | ------------ | ---------- | ------- |
-| Local Index | integer | Local Index of the Player you want to get an Icon from | `1` |
+| Local Index | integer | Local Index of the Player you want to get a Star Icon from | `1` |
+
+## character_render_star_icon
+`_G.charSelect.character_render_star_icon()` - A function that renders a star icon to the screen based on the input
+
+| Variable Name | Valid Input Types | Extra Info | Example |
+| ------------- | ------------ | ---------- | ------- |
+| Local Index | integer | Local Index of the Player you want to render the Star Icon of | `1` |
+| x | integer | The x position of the icon on screen | `40` |
+| y | integer | The y position of the icon on screen | `20` |
+| scale | integer | The scale of the icon on screen | `3` |
 
 ## character_set_locked
 `_G.charSelect.character_set_locked()` - Sets if a specific character is playable
