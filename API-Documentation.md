@@ -118,31 +118,9 @@ local VOICETABLE_CHAR = {
 Refer to [SM64CoopDX's Character Sound Constants](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/constants.md#enum-CharacterSound) for all replaceable sounds
 
 **Required Code:**
-For voice clips to work functionally, you require the following code in your script:
-```lua
-hook_event(HOOK_CHARACTER_SOUND, function (m, sound)
-    if _G.charSelect.character_get_voice(m) == VOICETABLE_CHAR then return _G.charSelect.voice.sound(m, sound) end
-end)
-hook_event(HOOK_MARIO_UPDATE, function (m)
-    if _G.charSelect.character_get_voice(m) == VOICETABLE_CHAR then return _G.charSelect.voice.snore(m) end
-end)
-```
+For voice clips to work functionally, you require [`config_character_sounds`](#config_character_sounds) to run on startup anywhere in your script.
 
-Copy the `if` statements for each character with a voice
-
-Example:
-```lua
-hook_event(HOOK_CHARACTER_SOUND, function (m, sound)
-    if _G.charSelect.character_get_voice(m) == VOICETABLE_CHAR then return _G.charSelect.voice.sound(m, sound) end
-    if _G.charSelect.character_get_voice(m) == VOICETABLE_UNLOCKABLE_CHAR then return _G.charSelect.voice.sound(m, sound) end
-end)
-hook_event(HOOK_MARIO_UPDATE, function (m)
-    if _G.charSelect.character_get_voice(m) == VOICETABLE_CHAR then return _G.charSelect.voice.snore(m) end
-    if _G.charSelect.character_get_voice(m) == VOICETABLE_UNLOCKABLE_CHAR then return _G.charSelect.voice.snore(m) end
-end)
-```
-
-Examples of these can be found in the [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip
+Examples of this can be found in the [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip
 )
 ## character_add_caps
 `_G.charSelect.character_add_caps()` - A function that adds caps to a character, has 2 inputs
@@ -471,6 +449,9 @@ Returns the following:
 
 Usage Example: `_G.charSelect.character_get_current_table().name` or `currCharInfo = _G.charSelect.character_get_current_table()`
 
+## character_get_full_table
+`_G.charSelect.character_get_full_table()` - A function that returns the entire Character Select Character Data Table, output prone to massive changes
+
 ## character_get_current_number
 `_G.charSelect.character_get_current_number()` - A function that returns the Current Character's Number (integer) in the Character Table
 
@@ -494,6 +475,9 @@ Note: Repetitive use of this function will disable scrolling in the Character Se
 
 ## character_get_voice
 `_G.charSelect.character_get_voice()` - Returns the current character's Voicetable, Primarily when hooking a character's voice
+
+## config_character_sounds
+`_G.charSelect.config_character_sounds()` - Sets up the hooks and functionality needed for custom character sounds, must be ran on startup
 
 ## character_get_life_icon
 `_G.charSelect.character_get_life_icon()` - Returns a Character's Life Icon from the Local Index based on the Input
@@ -673,6 +657,9 @@ Example: `if not _G.charSelectExists then return end`
 
 ## optionTableRef
 `_G.charSelect.optionTableRef` - Used to access option table positions
+
+## gCSPlayers
+`_G.charSelect.gCSPlayers` - Networking data for Character Select, functionality is similar to `gPlayerSyncTable`
 
 ```
 _G.charSelect.optionTableRef.openInputs = 1
