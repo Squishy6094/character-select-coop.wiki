@@ -752,7 +752,7 @@ _G.charSelect.character_hook_moveset(1, HOOK_MARIO_UPDATE, mario_update)
 Helpful info for common and uncommon API use cases
 
 ## Localizing Assets
-Before adding most information to a character, you'll want to localize its assets before adding the character. This ensures that the model will have been loaded on all clients and will properly sync between clients. This is especially important for Unlockable Characters
+Before adding most information to a character, you'll want to localize its assets before adding the character. This ensures that the model will have been loaded on all clients and will properly sync between clients!
 
 Example:
 ```lua
@@ -772,22 +772,6 @@ Examples: `local myCharPlacement = _G.charSelect.character_get_number_from_strin
 This can be used to easily edit your character when necessary.
 
 Example: `_G.charSelect.character_edit(myCharPlacement, nil, nil, nil, nil, nil, nil)`
-
-## Unlockable Characters
-A character can be "unlockable" by setting a condition and then running [`_G.charSelect.character_add()`](/API-doc.md#_gcharselectcharacter_add) once.
-
-Example:
-```lua
-local unlockedCharacter = false
-local unlockableCharPlacement = 0
-
-local function mario_update()
-    if unlockedCharacter == true and unlockableCharPlacement == 0 then
-        unlockableCharPlacement = _G.charSelect.character_add("Unlockable", nil, nil, nil, nil, nil, nil)
-    end
-end
-```
-This function doesn't loop due to the `unlockableCharPlacement` being set, thus only running once. (Character locations will never be under `2`)
 
 ## Muted Character Voice
 A character can have a muted voice by having their input table be `nil`, This can be hooked as usual causing no voice lines to play
