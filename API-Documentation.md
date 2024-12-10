@@ -658,9 +658,6 @@ Example: `if not _G.charSelectExists then return end`
 ## optionTableRef
 `_G.charSelect.optionTableRef` - Used to access option table positions
 
-## gCSPlayers
-`_G.charSelect.gCSPlayers` - Networking data for Character Select, functionality is similar to `gPlayerSyncTable`
-
 ```
 _G.charSelect.optionTableRef.openInputs = 1
 _G.charSelect.optionTableRef.notification = 2
@@ -674,6 +671,9 @@ _G.charSelect.optionTableRef.resetSaveData = 8
 
 ## enablePlayerList
 `_G.charSelect.enablePlayerList` - A variable that enables the playerlist and modlist, set it to `false` to disable them.
+
+## gCSPlayers
+`_G.charSelect.gCSPlayers` - Networking data for Character Select, functionality is similar to `gPlayerSyncTable`
 
 # Hooks
 
