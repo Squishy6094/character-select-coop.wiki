@@ -22,7 +22,7 @@ def parse_lua_file(lua_file_path):
 
     print("Debug: Removed comments from Lua content.")
 
-    # Regex to find functions in _G.charSelect
+    # Regex to find functions
     function_pattern = re.compile(r"function\s+(\w+)")
     functions = function_pattern.findall(lua_content_no_comments)
     print(f"Debug: Found functions: {functions}")
@@ -39,17 +39,10 @@ def parse_lua_file(lua_file_path):
     for func in functions:
         print(f"Debug: Processing function: {func}")
         # Find the function block
-        func_start = lua_content.find(f"function {func}")
+        func_start = lua_content.find(f"function {func}(")
         if func_start == -1:
-            # Check for table assignment format: _G.charSelect = {function = local_function}
-            table_pattern = re.compile(r"_G\.charSelect\s*=\s*{[^}]*\b" + re.escape(func) + r"\b[^}]*}")
-            table_match = table_pattern.search(lua_content)
-            if not table_match:
-                print(f"Warning: Function {func} not found in _G.charSelect table.")
-            if table_match:
-                func_start = table_match.start()
-            else:
-                continue
+            print(f"Warning: Function {func} not found.")
+            continue
 
         func_end = lua_content.find("end", func_start) + 3
         func_block = lua_content[func_start:func_end]
@@ -63,14 +56,16 @@ def parse_lua_file(lua_file_path):
             current_line_start = lua_content.rfind("\n", 0, current_line_start)
             if current_line_start == -1:
                 break  # Reached the start of the file
-            line = lua_content[current_line_start:func_start].strip()
+            line_start = current_line_start + 1
+            line_end = lua_content.find("\n", line_start)
+            line = lua_content[line_start:line_end].strip()
             if line == "":
                 break  # Stop at the first empty line
             annotation_lines.insert(0, line)
-            func_start = current_line_start
 
         annotation_block = "\n".join(annotation_lines)
         print(f"Debug: Annotation block for {func}:\n{annotation_block}")
+
 
         # Check for ignore annotation
         if ignore_pattern.search(annotation_block):
@@ -80,7 +75,10 @@ def parse_lua_file(lua_file_path):
         params = param_pattern.findall(annotation_block)
         returns = return_pattern.findall(annotation_block)
         description = description_pattern.findall(annotation_block)
-        note = note_pattern.findall(annotation_block)
+        note = [match.lstrip(" ") if match.startswith(" ") else match for match in note_pattern.findall(annotation_block)]
+
+        # Preserve indentation for notes
+        note = [match.replace("---@note ", "") for match in note_pattern.findall(annotation_block)]
 
         # Build documentation entry
         doc_entry = {
@@ -97,15 +95,15 @@ def parse_lua_file(lua_file_path):
 
 def func_to_link(text, functions):
     """
-    Converts mentions of Lua functions in the text into markdown links.
+    Converts mentions of Lua functions in the text into markdown links and replaces groups of five spaces with new lines.
     """
-    print("Debug: Converting function mentions to markdown links.")
+    text = text.replace("     ", "\n")
+    
     for func in functions:
         # Replace function mentions with markdown links
         pattern = r"\b" + re.escape(func["function"]) + r"\b"
         replacement = f"[`{func['function']}()`](#{func['function']})"
         text = re.sub(pattern, replacement, text)
-    print("Debug: Conversion completed.")
     return text
 
 def write_readme(documentation, output_file_path):
@@ -116,7 +114,7 @@ def write_readme(documentation, output_file_path):
 
     with open(output_file_path, 'w') as readme_file:
         readme_file.write("# Note Before Reading\n")
-        readme_file.write("We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of the Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).\n\n")
+        readme_file.write("We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).\n\n")
 
         for entry in documentation:
             print(f"Debug: Writing documentation for function: {entry['function']}")
@@ -139,12 +137,13 @@ def write_readme(documentation, output_file_path):
                     # Split the return description using "--" as a delimiter
                     parts = ret.split("--", 1)
                     formatted_return = f"{parts[0].strip()} - {parts[1].strip()}" if len(parts) > 1 else parts[0].strip()
-                    readme_file.write(f"**Returns**: {formatted_return}\n")
+                    readme_file.write(f"**Returns**: {formatted_return}\n\n")
             if entry['note']:
                 readme_file.write(f"**Notes**:\n")
                 for note in entry['note']:
+                    # Check if the line is inside a code block
                     readme_file.write(f"> {func_to_link(note, documentation)}\n")
-                readme_file.write("\n")
+                readme_file.write("\n\n")
 
     print(f"Debug: Documentation successfully written to {output_file_path}")
 
