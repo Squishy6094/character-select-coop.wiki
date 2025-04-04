@@ -146,11 +146,88 @@ def write_readme(documentation, output_file_path):
                 readme_file.write("\n\n")
 
     print(f"Debug: Documentation successfully written to {output_file_path}")
+    
+import os
+import json
+import platform
 
+PLATFORM_WINDOWS = "Windows"
+PLATFORM_LINUX = "Linux"
+def platform_is_windows():
+    systemName = platform.system()
+    # Get Platform's Appdata Folder
+    if systemName == PLATFORM_WINDOWS:
+        return True
+    elif systemName == PLATFORM_LINUX:
+        return False
+    else:
+        print("SM64CoopDX Manager is not supported on your Operating System")
+        input("Press Enter to Close Program")
+        exit()
+        
+def get_dir_split():
+    if platform_is_windows():
+        return "\\"
+    else:
+        return "/"
+
+def return_consistent_dir(dir):
+    if platform_is_windows():
+        dir = str(dir).replace("/", "\\")
+    else:
+        dir = str(dir).replace("\\", "/")
+    return dir
+
+def split_consistent_dir(dir):
+    dir = return_consistent_dir(dir)
+    dir = str(dir).split(get_dir_split())
+    return dir
+
+def folder_from_file_dir(filename):
+    splitDir = split_consistent_dir(filename)
+    dirCount = 0
+    returnString = ""
+    for x in splitDir:
+        dirCount = dirCount + 1
+        if dirCount < len(splitDir):
+            returnString = returnString + x + "/"
+    return returnString
+
+    
+FILE_DIR = return_consistent_dir(os.path.realpath(__file__))
+SAVE_DIR = return_consistent_dir((folder_from_file_dir(FILE_DIR) + "autogen-config.json"))
+
+# Save Data Handler
+saveData = {
+    "apiFile": "",
+    "output": "",
+}
+def read_or_new_save(path, default):
+    if os.path.isfile(path):
+        with open(path, "r") as f:
+            try:
+                return json.load(f)
+            except Exception:
+                pass
+    else:
+        with open(path, 'w') as f:
+            json.dump(default, f)
+    return default
+saveData = read_or_new_save(SAVE_DIR, saveData)
+def save_field(field, value):
+    saveData[field] = value
+    with open(SAVE_DIR, "w") as f:
+        json.dump(saveData, f)
+    return value
+
+if saveData["apiFile"] == "":
+    save_field("apiFile", input("API File: "))
+if saveData["output"] == "":
+    save_field("output", input("Output Directory: "))
 
 if __name__ == "__main__":
-    lua_file_path = "/home/squishy6094/.local/share/sm64coopdx/managed-mods/dev/character-select-coop-dev/o-api.lua"  # Replace with the path to your Lua file
-    output_file_path = "/home/squishy6094/.local/share/sm64coopdx/managed-mods/dev/character-select-coop-dev/wiki/character-select-coop.wiki/API-Documentation.md"  # Replace with the desired output file path
+    lua_file_path = str(saveData["apiFile"])  # Replace with the path to your Lua file
+    output_file_path = return_consistent_dir(str(saveData["output"]) + "/API-Documentation.md")  # Replace with the desired output file path
 
     print("Debug: Starting script execution.")
     documentation = parse_lua_file(lua_file_path)
