@@ -33,6 +33,12 @@ def parse_lua_file(lua_file_path):
     description_pattern = re.compile(r"---@description\s+(.+)")
     ignore_pattern = re.compile(r"---@ignore\s+(.+)")
     note_pattern = re.compile(r"---@note\s+(.+)")
+    forcedoc_pattern = re.compile(r"---@forcedoc\s+(\w+)")
+
+    # Add forcedoc functions to the list of functions
+    forcedoc_functions = forcedoc_pattern.findall(lua_content)
+    print(f"Debug: Found forcedoc functions: {forcedoc_functions}")
+    functions.extend(forcedoc_functions)
 
     documentation = []
 
@@ -40,17 +46,17 @@ def parse_lua_file(lua_file_path):
         print(f"Debug: Processing function: {func}")
         # Find the function block
         func_start = lua_content.find(f"function {func}(")
-        if func_start == -1:
+        if func_start == -1 and func not in forcedoc_functions:
             print(f"Warning: Function {func} not found.")
             continue
 
-        func_end = lua_content.find("end", func_start) + 3
-        func_block = lua_content[func_start:func_end]
+        func_end = lua_content.find("end", func_start) + 3 if func_start != -1 else -1
+        func_block = lua_content[func_start:func_end] if func_start != -1 else ""
         print(f"Debug: Function block for {func}:\n{func_block}")
 
         # Extract annotations ABOVE the function definition, stopping at an empty line
         annotation_lines = []
-        current_line_start = func_start
+        current_line_start = func_start if func_start != -1 else lua_content.find(f"---@forcedoc {func}")
 
         while True:
             current_line_start = lua_content.rfind("\n", 0, current_line_start)
