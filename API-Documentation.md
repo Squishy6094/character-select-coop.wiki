@@ -454,6 +454,29 @@ We highly recommend messing around with our [Character Select Template](https://
 | tableNum | integer | The table position of the option | 
 | toggle | integer | What you want to set the option to | 
 
+## hud_hide_element
+`charSelect.hud_hide_element` - Hides the specified custom hud element
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| hudElement | HUDDisplayFlag |  | 
+
+## hud_show_element
+`charSelect.hud_show_element` - Shows the specified custom hud element
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| hudElement | HUDDisplayFlag |  | 
+
+## hud_get_element
+`charSelect.hud_get_element` - Gets the specified custom hud element's state
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| hudElement | HUDDisplayFlag |  | 
+
+**Returns**: boolean
+
 ## optionTableRef
 `charSelect.optionTableRef` - The "Reference Sheet" or IDs for all of Character Select's Options
 
