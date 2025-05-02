@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>Automatic Documentation for Squishy6094/character-select-coop written at 05/02/2025 - 16:44:45</sub>
+<sub>Automatic Documentation for Squishy6094/character-select-coop written at 05/02/2025 - 20:43:57</sub>
 
 ## character_add
 `charSelect.character_add` - v1 - A function that adds a Character to the Character Table
@@ -455,44 +455,4 @@ We highly recommend messing around with our [Character Select Template](https://
 | ----- | ----- | ----- |
 | tableNum | integer | The table position of the option | 
 | toggle | integer | What you want to set the option to | 
-
-# Character Functions
-## hud_hide_element
-`charSelect.hud_hide_element` - v? - Hides the specified custom hud element
-
-| Variable | Input Types | Description/Examples |
-| ----- | ----- | ----- |
-| hudElement | HUDDisplayFlag |  | 
-
-## hud_show_element
-`charSelect.hud_show_element` - v? - Shows the specified custom hud element
-
-| Variable | Input Types | Description/Examples |
-| ----- | ----- | ----- |
-| hudElement | HUDDisplayFlag |  | 
-
-## hud_get_element
-`charSelect.hud_get_element` - v? - Gets the specified custom hud element's state
-
-| Variable | Input Types | Description/Examples |
-| ----- | ----- | ----- |
-| hudElement | HUDDisplayFlag |  | 
-
-**Returns**: boolean
-
-## optionTableRef
-`charSelect.optionTableRef` - v? - The "Reference Sheet" or IDs for all of Character Select's Options
-
-
-## controller
-`charSelect.controller` - v? - The info for inputs from `gMarioStates[0]` before Character Select's Menu cancels inputs
-
-
-## gCSPlayers
-`charSelect.gCSPlayers` - v? - A table containing player info from Character Select's custom networking system
-
-
-## CUTSCENE_CS_MENU
-`charSelect.CUTSCENE_CS_MENU` - v? - The ID for Character Select's Menu "Cutscene"
-
 
