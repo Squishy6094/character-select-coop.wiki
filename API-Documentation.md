@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>Automatic Documentation for Squishy6094/character-select-coop written at 05/02/2025 - 16:35:01</sub>
+<sub>Automatic Documentation for Squishy6094/character-select-coop written at 05/02/2025 - 16:44:45</sub>
 
 ## character_add
 `charSelect.character_add` - v1 - A function that adds a Character to the Character Table
@@ -456,7 +456,7 @@ We highly recommend messing around with our [Character Select Template](https://
 | tableNum | integer | The table position of the option | 
 | toggle | integer | What you want to set the option to | 
 
-# {'Character Functions'}
+# Character Functions
 ## hud_hide_element
 `charSelect.hud_hide_element` - v? - Hides the specified custom hud element
 
