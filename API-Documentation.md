@@ -1,10 +1,10 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-###### Automatic Documentation for Squishy6094/character-select-coop written at 05/02/2025 - 16:01:20
+<sub>Automatic Documentation for Squishy6094/character-select-coop written at 05/02/2025 - 16:27:52</sub>
 
 ## character_add
-`charSelect.character_add` - v? - A function that adds a Character to the Character Table
+`charSelect.character_add` - v? - A function that adds a [`Character()`](#Character) to the [`Character()`](#Character) Table
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -13,24 +13,24 @@ We highly recommend messing around with our [Character Select Template](https://
 | credit | string/nil | `"You!"`, Credit the creators | 
 | color | Color/string/nil | `{r, g, b}` | 
 | modelInfo | ModelExtendedId/integer/nil | Use `smlua_model_util_get_id` | 
-| forceChar | CharacterType/nil | Character Type, such as `CT_MARIO` | 
+| forceChar | CharacterType/nil | [`Character()`](#Character) Type, such as `CT_MARIO` | 
 | lifeIcon | TextureInfo/string/nil | Use get_texture_info | 
 | camScale | integer/nil | Zooms the camera based on a multiplier (Default `1`) | 
 
 **Returns**: integer - The index of the character in the character table
 
 ## character_add_costume
-`charSelect.character_add_costume` - v? - A function that adds a Costume to an Existing Character, all inputs mimic [`character_edit()`](#character_edit)
+`charSelect.character_add_costume` - v? - A function that adds a Costume to an Existing [`Character()`](#Character), all inputs mimic [`character_edit()`](#character_edit)
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer | The number/table position of the Character you want to add a costume to | 
+| charNum | integer | The number/table position of the [`Character()`](#Character) you want to add a costume to | 
 | name | string/nil | `"Custom Model"` | 
 | description | table/string/nil | `{"string"}` | 
 | credit | string/nil | `"You!"`, Credit the creators | 
 | color | Color/string/nil | `{r, g, b}` | 
 | modelInfo | ModelExtendedId/integer/nil | Use `smlua_model_util_get_id` | 
-| forceChar | CharacterType/nil | Character Type, such as `CT_MARIO` | 
+| forceChar | CharacterType/nil | [`Character()`](#Character) Type, such as `CT_MARIO` | 
 | lifeIcon | TextureInfo/string/nil | Use get_texture_info | 
 | camScale | integer/nil | Zooms the camera based on a multiplier (Default `1`) | 
 
@@ -41,29 +41,29 @@ We highly recommend messing around with our [Character Select Template](https://
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer | The number/table position of the Character you want to edit the costume of | 
+| charNum | integer | The number/table position of the [`Character()`](#Character) you want to edit the costume of | 
 | charAlt | integer | The number/table position of the Costume you want to edit, this can be found by making a variable equal | 
 | name | string/nil | `"Custom Model"` | 
 | description | table/string/nil | `{"string"}` | 
 | credit | string/nil | `"You!"`, Credit the creators | 
 | color | Color/string/nil | `{r, g, b}` | 
 | modelInfo | ModelExtendedId/integer/nil | Use `smlua_model_util_get_id` | 
-| forceChar | CharacterType/nil | Character Type, such as `CT_MARIO` | 
+| forceChar | CharacterType/nil | [`Character()`](#Character) Type, such as `CT_MARIO` | 
 | lifeIcon | TextureInfo/string/nil | Use get_texture_info | 
 | camScale | integer/nil | Zooms the camera based on a multiplier (Default `1`) | 
 
 ## character_edit
-`charSelect.character_edit` - v? - A function that Edits an Existing Character
+`charSelect.character_edit` - v? - A function that Edits an Existing [`Character()`](#Character)
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer | The number/table position of the Character you want to edit | 
+| charNum | integer | The number/table position of the [`Character()`](#Character) you want to edit | 
 | name | string/nil | `"Custom Model"` | 
 | description | table/string/nil | `{"string"}` | 
 | credit | string/nil | `"You!"`, Credit the creators | 
 | color | Color/string/nil | `{r, g, b}` | 
 | modelInfo | ModelExtendedId/integer/nil | Use `smlua_model_util_get_id` | 
-| forceChar | CharacterType/nil | Character Type, such as `CT_MARIO` | 
+| forceChar | CharacterType/nil | [`Character()`](#Character) Type, such as `CT_MARIO` | 
 | lifeIcon | TextureInfo/string/nil | Use get_texture_info | 
 | camScale | integer/nil | Zooms the camera based on a multiplier (Default `1`) | 
 
@@ -73,7 +73,7 @@ We highly recommend messing around with our [Character Select Template](https://
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | modelInfo | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id | 
-| clips | table | A Table with your Character's Sound File Names | 
+| clips | table | A Table with your [`Character()`](#Character)'s Sound File Names | 
 
 **Notes**:
 > ```lua
@@ -139,17 +139,17 @@ We highly recommend messing around with our [Character Select Template](https://
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer | The number/table position of the Character you want to add a meter to | 
+| charNum | integer | The number/table position of the [`Character()`](#Character) you want to add a meter to | 
 | charAlt | integer | The number/table position of the Costume you want to add a meter to | 
-| healthTexture | table/nil | A Table with your Character's Health Textures (Table Shown in [`character_add_health_meter()`](#character_add_health_meter)) | 
+| healthTexture | table/nil | A Table with your [`Character()`](#Character)'s Health Textures (Table Shown in [`character_add_health_meter()`](#character_add_health_meter)) | 
 
 ## character_add_health_meter
 `charSelect.character_add_health_meter` - v? - A function that adds health meter textures to a character
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer | The number/table position of the Character you want to add a meter to | 
-| healthTexture | table/nil | A Table with your Character's Health Textures (Table Shown Below) | 
+| charNum | integer | The number/table position of the [`Character()`](#Character) you want to add a meter to | 
+| healthTexture | table/nil | A Table with your [`Character()`](#Character)'s Health Textures (Table Shown Below) | 
 
 **Notes**:
 > ```lua
@@ -177,17 +177,17 @@ We highly recommend messing around with our [Character Select Template](https://
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer | The number/table position of the Character you want to add a course textures to | 
+| charNum | integer | The number/table position of the [`Character()`](#Character) you want to add a course textures to | 
 | charAlt | integer | The number/table position of the Costume you want to add a course textures to | 
-| courseTexture | table/nil | A Table with your Character's Health Textures (Table Shown in [`character_add_course()`](#character_add_course)) | 
+| courseTexture | table/nil | A Table with your [`Character()`](#Character)'s Health Textures (Table Shown in [`character_add_course()`](#character_add_course)) | 
 
 ## character_add_course
 `charSelect.character_add_course` - v? - A function that adds course textures to a character in the Star Select
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer | The number/table position of the Character you want to add a course textures to | 
-| courseTexture | table/nil | A Table with your Character's Health Textures (Table Shown Below) | 
+| charNum | integer | The number/table position of the [`Character()`](#Character) you want to add a course textures to | 
+| courseTexture | table/nil | A Table with your [`Character()`](#Character)'s Health Textures (Table Shown Below) | 
 
 **Notes**:
 > ```lua
@@ -246,7 +246,7 @@ We highly recommend messing around with our [Character Select Template](https://
 | modelInfo | ModelExtendedId/integer |  | 
 
 ## character_get_current_table
-`charSelect.character_get_current_table` - v? - A function that gets a character's full Character Select Table
+`charSelect.character_get_current_table` - v? - A function that gets a character's full [`Character()`](#Character) Select Table
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -256,7 +256,7 @@ We highly recommend messing around with our [Character Select Template](https://
 **Returns**: CharacterTable
 
 ## character_get_full_table
-`charSelect.character_get_full_table` - v? - A function that gets Character Select's Entire Character Table
+`charSelect.character_get_full_table` - v? - A function that gets [`Character()`](#Character) Select's Entire [`Character()`](#Character) Table
 
 
 **Returns**: table
@@ -303,16 +303,16 @@ We highly recommend messing around with our [Character Select Template](https://
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer/nil | The number of the Character you want to Lock | 
+| charNum | integer/nil | The number of the [`Character()`](#Character) you want to Lock | 
 | unlockCondition | function/boolean/nil | The condition for if the character stays locked | 
-| notify | boolean/nil | Wheather Character Select should notify the user when the character is unlocked | 
+| notify | boolean/nil | Wheather [`Character()`](#Character) Select should notify the user when the character is unlocked | 
 
 ## character_set_category
 `charSelect.character_set_category` - v? - A function that sets a character under a specific category
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer/nil | The number of the Character you want to Lock | 
+| charNum | integer/nil | The number of the [`Character()`](#Character) you want to Lock | 
 | category | string | The Category Name (Will create a new category if category does not exist) | 
 
 ## version_get
@@ -339,20 +339,20 @@ We highly recommend messing around with our [Character Select Template](https://
 
 
 ## is_menu_open
-`charSelect.is_menu_open` - v? - A function that checks is the Character Select Menu is currently open
+`charSelect.is_menu_open` - v? - A function that checks is the [`Character()`](#Character) Select Menu is currently open
 
 
 **Returns**: boolean
 
 ## set_menu_open
-`charSelect.set_menu_open` - v? - A function that forces they Character Select Menu state
+`charSelect.set_menu_open` - v? - A function that forces they [`Character()`](#Character) Select Menu state
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | bool | boolean/nil | Sets if the menu is open | 
 
 ## get_menu_color
-`charSelect.get_menu_color` - v? - A function that gets Character Select's current Menu color
+`charSelect.get_menu_color` - v? - A function that gets [`Character()`](#Character) Select's current Menu color
 
 
 **Returns**: table
@@ -381,7 +381,7 @@ We highly recommend messing around with our [Character Select Template](https://
 | func | function |  | 
 
 ## character_get_moveset
-`charSelect.character_get_moveset` - v? - A function that returns the Character's moveset functions
+`charSelect.character_get_moveset` - v? - A function that returns the [`Character()`](#Character)'s moveset functions
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -398,7 +398,7 @@ We highly recommend messing around with our [Character Select Template](https://
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| modName | string | The Name of your Character Select Mod | 
+| modName | string | The Name of your [`Character()`](#Character) Select Mod | 
 | creditTo | string | The person you want to Credit | 
 | creditFor | string | What the Person helped with | 
 
@@ -417,7 +417,7 @@ We highly recommend messing around with our [Character Select Template](https://
 | bool | boolean |  | 
 
 ## add_option
-`charSelect.add_option` - v? - A function that adds an option to the Character Select Options Menu
+`charSelect.add_option` - v? - A function that adds an option to the [`Character()`](#Character) Select Options Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -431,7 +431,7 @@ We highly recommend messing around with our [Character Select Template](https://
 **Returns**: number - The table position of the option added
 
 ## get_option
-`charSelect.get_option` - v? - A function that gets an option's data from the Character Select Options Menu
+`charSelect.get_option` - v? - A function that gets an option's data from the [`Character()`](#Character) Select Options Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -440,7 +440,7 @@ We highly recommend messing around with our [Character Select Template](https://
 **Returns**: table|nil
 
 ## get_options_status
-`charSelect.get_options_status` - v? - A function that gets an option's status from the Character Select Options Menu
+`charSelect.get_options_status` - v? - A function that gets an option's status from the [`Character()`](#Character) Select Options Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -449,13 +449,14 @@ We highly recommend messing around with our [Character Select Template](https://
 **Returns**: number|nil
 
 ## set_options_status
-`charSelect.set_options_status` - v? - A function that sets an option's status from the Character Select Options Menu
+`charSelect.set_options_status` - v? - A function that sets an option's status from the [`Character()`](#Character) Select Options Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | tableNum | integer | The table position of the option | 
 | toggle | integer | What you want to set the option to | 
 
+# Character
 ## hud_hide_element
 `charSelect.hud_hide_element` - v? - Hides the specified custom hud element
 
@@ -480,18 +481,18 @@ We highly recommend messing around with our [Character Select Template](https://
 **Returns**: boolean
 
 ## optionTableRef
-`charSelect.optionTableRef` - v? - The "Reference Sheet" or IDs for all of Character Select's Options
+`charSelect.optionTableRef` - v? - The "Reference Sheet" or IDs for all of [`Character()`](#Character) Select's Options
 
 
 ## controller
-`charSelect.controller` - v? - The info for inputs from `gMarioStates[0]` before Character Select's Menu cancels inputs
+`charSelect.controller` - v? - The info for inputs from `gMarioStates[0]` before [`Character()`](#Character) Select's Menu cancels inputs
 
 
 ## gCSPlayers
-`charSelect.gCSPlayers` - v? - A table containing player info from Character Select's custom networking system
+`charSelect.gCSPlayers` - v? - A table containing player info from [`Character()`](#Character) Select's custom networking system
 
 
 ## CUTSCENE_CS_MENU
-`charSelect.CUTSCENE_CS_MENU` - v? - The ID for Character Select's Menu "Cutscene"
+`charSelect.CUTSCENE_CS_MENU` - v? - The ID for [`Character()`](#Character) Select's Menu "Cutscene"
 
 
