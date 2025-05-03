@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 06:14:53</sub>
+<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 06:18:05</sub>
 
 # Character Functions
 ## character_add
@@ -391,6 +391,7 @@ Returns the following table (Will differ based on version)
    minor = 3,
    indev = true
 }
+```
 
 
 ## is_menu_open
