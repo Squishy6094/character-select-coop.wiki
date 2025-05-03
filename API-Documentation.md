@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 06:08:46</sub>
+<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 06:14:53</sub>
 
 # Character Functions
 ## character_add
@@ -168,28 +168,18 @@ local CAPTABLE_CHAR = {
 ```lua
 local HEALTH_METER_CHAR = {
     label = {
-
-   left = get_texture_info("hp-back-left"),
-
-   right = get_texture_info("hp-back-right"),
+        left = get_texture_info("hp-back-left"),
+        right = get_texture_info("hp-back-right"),
     },
     pie = {
-
-   [1] = get_texture_info("hp-pie-1"),
-
-   [2] = get_texture_info("hp-pie-2"),
-
-   [3] = get_texture_info("hp-pie-3"),
-
-   [4] = get_texture_info("hp-pie-4"),
-
-   [5] = get_texture_info("hp-pie-5"),
-
-   [6] = get_texture_info("hp-pie-6"),
-
-   [7] = get_texture_info("hp-pie-7"),
-
-   [8] = get_texture_info("hp-pie-8"),
+        [1] = get_texture_info("hp-pie-1"),
+        [2] = get_texture_info("hp-pie-2"),
+        [3] = get_texture_info("hp-pie-3"),
+        [4] = get_texture_info("hp-pie-4"),
+        [5] = get_texture_info("hp-pie-5"),
+        [6] = get_texture_info("hp-pie-6"),
+        [7] = get_texture_info("hp-pie-7"),
+        [8] = get_texture_info("hp-pie-8"),
     }
 }
 ```
