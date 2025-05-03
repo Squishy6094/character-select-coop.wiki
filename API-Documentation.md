@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 04:15:51</sub>
+<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 04:34:29</sub>
 
 # Character Functions
 ## character_add
@@ -316,6 +316,14 @@ We highly recommend messing around with our [Character Select Template](https://
 | charNum | integer/nil | The number of the Character you want to Lock | 
 | category | string | The Category Name (Will create a new category if category does not exist) | 
 
+# Menu Functions
+## header_set_texture
+`charSelect.header_set_texture` - v? - A function that sets the big "Character Select" texture in the Character Select Menu
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| texture | TextureInfo/nil |  | 
+
 ## version_get
 `charSelect.version_get` - v? - A function that returns the version string
 
@@ -358,6 +366,7 @@ We highly recommend messing around with our [Character Select Template](https://
 
 **Returns**: table
 
+# Character Select Hooks
 ## hook_allow_menu_open
 `charSelect.hook_allow_menu_open` - v? - A function that allows you to add a condition for if the CS Menu can be opened
 
@@ -388,6 +397,7 @@ We highly recommend messing around with our [Character Select Template](https://
 | ----- | ----- | ----- |
 | charNum | integer |  | 
 
+# HUD Element Functions
 ## hud_hide_element
 `charSelect.hud_hide_element` - v? - Hides the specified custom hud element
 
@@ -440,6 +450,34 @@ We highly recommend messing around with our [Character Select Template](https://
 | ----- | ----- | ----- |
 | bool | boolean |  | 
 
+## dialog_set_replace_name
+`charSelect.dialog_set_replace_name` - v? - A function that sets the name to be replaced in Dialog, Default is `"Mario"`
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| name | string |  | 
+
+**Notes**:
+> This function does *NOT* change what NPCs will refer to your character as, this function is intended for Rom-Hack ports with alternate protagonists.
+
+
+# Tables
+## optionTableRef
+`charSelect.optionTableRef` - v? - The "Reference Sheet" or IDs for all of Character Select's Options
+
+
+## controller
+`charSelect.controller` - v? - The info for inputs from `gMarioStates[0]` before Character Select's Menu cancels inputs
+
+
+## gCSPlayers
+`charSelect.gCSPlayers` - v? - A table containing player info from Character Select's custom networking system
+
+
+## CUTSCENE_CS_MENU
+`charSelect.CUTSCENE_CS_MENU` - v? - The ID for Character Select's Menu "Cutscene"
+
+
 ## add_option
 `charSelect.add_option` - v? - A function that adds an option to the Character Select Options Menu
 
@@ -479,20 +517,4 @@ We highly recommend messing around with our [Character Select Template](https://
 | ----- | ----- | ----- |
 | tableNum | integer | The table position of the option | 
 | toggle | integer | What you want to set the option to | 
-
-## optionTableRef
-`charSelect.optionTableRef` - v? - The "Reference Sheet" or IDs for all of Character Select's Options
-
-
-## controller
-`charSelect.controller` - v? - The info for inputs from `gMarioStates[0]` before Character Select's Menu cancels inputs
-
-
-## gCSPlayers
-`charSelect.gCSPlayers` - v? - A table containing player info from Character Select's custom networking system
-
-
-## CUTSCENE_CS_MENU
-`charSelect.CUTSCENE_CS_MENU` - v? - The ID for Character Select's Menu "Cutscene"
-
 
