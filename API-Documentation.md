@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 06:18:05</sub>
+<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 06:21:05</sub>
 
 # Character Functions
 ## character_add
@@ -419,45 +419,6 @@ Returns the following table (Will differ based on version)
 
 
 
-# Character Select Hooks
-## hook_allow_menu_open
-`charSelect.hook_allow_menu_open` - v? - A function that allows you to add a condition for if the CS Menu can be opened
-
-| Variable | Input Types | Description/Examples |
-| ----- | ----- | ----- |
-| func | function |  | 
-
-
-
-## hook_render_in_menu
-`charSelect.hook_render_in_menu` - v? - A function that allows you to render HUD Elements in the menu (Behind transistions such as Option and going in/out of menu)
-
-| Variable | Input Types | Description/Examples |
-| ----- | ----- | ----- |
-| func | function |  | 
-
-
-
-## character_hook_moveset
-`charSelect.character_hook_moveset` - v? - A function that allows you to hook a function, much like hook_event, to a specific character number
-
-| Variable | Input Types | Description/Examples |
-| ----- | ----- | ----- |
-| charNum | integer/nil |  | 
-| hookEventType | LuaHookedEventType/integer |  | 
-| func | function |  | 
-
-
-
-## character_get_moveset
-`charSelect.character_get_moveset` - v? - A function that returns the Character's moveset functions
-
-| Variable | Input Types | Description/Examples |
-| ----- | ----- | ----- |
-| charNum | integer |  | 
-
-
-
 # HUD Element Functions
 ## hud_hide_element
 `charSelect.hud_hide_element` - v? - Hides the specified custom hud element
@@ -525,42 +486,6 @@ Returns the following table (Will differ based on version)
 
 
 
-## dialog_set_replace_name
-`charSelect.dialog_set_replace_name` - v? - A function that sets the name to be replaced in Dialog, Default is `"Mario"`
-
-| Variable | Input Types | Description/Examples |
-| ----- | ----- | ----- |
-| name | string |  | 
-
-**Notes**:
-This function does *NOT* change what NPCs will refer to your character as, this function is intended for Rom-Hack ports with alternate protagonists.
-
-
-# Tables
-## optionTableRef
-`charSelect.optionTableRef` - v? - The "Reference Sheet" or IDs for all of Character Select's Options
-
-
-
-
-## controller
-`charSelect.controller` - v? - The info for inputs from `gMarioStates[0]` before Character Select's Menu cancels inputs
-
-
-
-
-## gCSPlayers
-`charSelect.gCSPlayers` - v? - A table containing player info from Character Select's custom networking system
-
-
-
-
-## CUTSCENE_CS_MENU
-`charSelect.CUTSCENE_CS_MENU` - v? - The ID for Character Select's Menu "Cutscene"
-
-
-
-
 ## add_option
 `charSelect.add_option` - v? - A function that adds an option to the Character Select Options Menu
 
@@ -606,6 +531,82 @@ This function does *NOT* change what NPCs will refer to your character as, this 
 | ----- | ----- | ----- |
 | tableNum | integer | The table position of the option | 
 | toggle | integer | What you want to set the option to | 
+
+
+
+# Misc
+## dialog_set_replace_name
+`charSelect.dialog_set_replace_name` - v? - A function that sets the name to be replaced in Dialog, Default is `"Mario"`
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| name | string |  | 
+
+**Notes**:
+This function does *NOT* change what NPCs will refer to your character as, this function is intended for Rom-Hack ports with alternate protagonists.
+
+
+# Tables
+## optionTableRef
+`charSelect.optionTableRef` - v? - The "Reference Sheet" or IDs for all of Character Select's Options
+
+
+
+
+## controller
+`charSelect.controller` - v? - The info for inputs from `gMarioStates[0]` before Character Select's Menu cancels inputs
+
+
+
+
+## gCSPlayers
+`charSelect.gCSPlayers` - v? - A table containing player info from Character Select's custom networking system
+
+
+
+
+## CUTSCENE_CS_MENU
+`charSelect.CUTSCENE_CS_MENU` - v? - The ID for Character Select's Menu "Cutscene"
+
+
+
+
+# Character Select Hooks
+## hook_allow_menu_open
+`charSelect.hook_allow_menu_open` - v? - A function that allows you to add a condition for if the CS Menu can be opened
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| func | function |  | 
+
+
+
+## hook_render_in_menu
+`charSelect.hook_render_in_menu` - v? - A function that allows you to render HUD Elements in the menu (Behind transistions such as Option and going in/out of menu)
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| func | function |  | 
+
+
+
+## character_hook_moveset
+`charSelect.character_hook_moveset` - v? - A function that allows you to hook a function, much like hook_event, to a specific character number
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| charNum | integer/nil |  | 
+| hookEventType | LuaHookedEventType/integer |  | 
+| func | function |  | 
+
+
+
+## character_get_moveset
+`charSelect.character_get_moveset` - v? - A function that returns the Character's moveset functions
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| charNum | integer |  | 
 
 
 
