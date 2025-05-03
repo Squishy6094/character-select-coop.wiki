@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 05:45:51</sub>
+<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 06:03:04</sub>
 
 # Character Functions
 ## character_add
@@ -77,36 +77,36 @@ We highly recommend messing around with our [Character Select Template](https://
 | clips | table | A Table with your Character's Sound File Names | 
 
 **Notes**:
-> ```lua
-> local VOICETABLE_CHAR = {
-> [CHAR_SOUND_ATTACKED] = 'NES-Hit.ogg',
-> [CHAR_SOUND_DOH] = 'NES-Bump.ogg',
-> [CHAR_SOUND_DROWNING] = 'NES-Die.ogg',
-> [CHAR_SOUND_DYING] = 'NES-Die.ogg',
-> [CHAR_SOUND_GROUND_POUND_WAH] = 'NES-Squish.ogg',
-> [CHAR_SOUND_HAHA] = 'NES-1up.ogg',
-> [CHAR_SOUND_HAHA_2] = 'NES-1up.ogg',
-> [CHAR_SOUND_HERE_WE_GO] = 'NES-Flagpole.ogg',
-> [CHAR_SOUND_HOOHOO] = 'NES-Jump.ogg',
-> [CHAR_SOUND_MAMA_MIA] = 'NES-Warp.ogg',
-> [CHAR_SOUND_OKEY_DOKEY] = 'NES-1up.ogg',
-> [CHAR_SOUND_ON_FIRE] = 'NES-Enemy_Fire.ogg',
-> [CHAR_SOUND_OOOF] = 'NES-Hit.ogg',
-> [CHAR_SOUND_OOOF2] = 'NES-Hit.ogg',
-> [CHAR_SOUND_PUNCH_HOO] = 'NES-Kick.ogg',
-> [CHAR_SOUND_PUNCH_WAH] = 'NES-Thwomp.ogg',
-> [CHAR_SOUND_PUNCH_YAH] = 'NES-Thwomp.ogg',
-> [CHAR_SOUND_SO_LONGA_BOWSER] = 'NES-Bowser_Die.ogg',
-> [CHAR_SOUND_TWIRL_BOUNCE] = 'NES-Item.ogg',
-> [CHAR_SOUND_WAAAOOOW] = 'NES-Vine.ogg',
-> [CHAR_SOUND_WAH2] = 'NES-Kick.ogg',
-> [CHAR_SOUND_WHOA] = 'NES-Item.ogg',
-> [CHAR_SOUND_YAHOO] = 'NES-Jump.ogg',
-> [CHAR_SOUND_YAHOO_WAHA_YIPPEE] = 'NES-Jump.ogg',
-> [CHAR_SOUND_YAH_WAH_HOO] = 'NES-Big_Jump.ogg',
-> [CHAR_SOUND_YAWNING] = 'NES-Pause.ogg',
-> }
-> ```
+```lua
+local VOICETABLE_CHAR = {
+    [CHAR_SOUND_ATTACKED] = 'NES-Hit.ogg',
+    [CHAR_SOUND_DOH] = 'NES-Bump.ogg',
+    [CHAR_SOUND_DROWNING] = 'NES-Die.ogg',
+    [CHAR_SOUND_DYING] = 'NES-Die.ogg',
+    [CHAR_SOUND_GROUND_POUND_WAH] = 'NES-Squish.ogg',
+    [CHAR_SOUND_HAHA] = 'NES-1up.ogg',
+    [CHAR_SOUND_HAHA_2] = 'NES-1up.ogg',
+    [CHAR_SOUND_HERE_WE_GO] = 'NES-Flagpole.ogg',
+    [CHAR_SOUND_HOOHOO] = 'NES-Jump.ogg',
+    [CHAR_SOUND_MAMA_MIA] = 'NES-Warp.ogg',
+    [CHAR_SOUND_OKEY_DOKEY] = 'NES-1up.ogg',
+    [CHAR_SOUND_ON_FIRE] = 'NES-Enemy_Fire.ogg',
+    [CHAR_SOUND_OOOF] = 'NES-Hit.ogg',
+    [CHAR_SOUND_OOOF2] = 'NES-Hit.ogg',
+    [CHAR_SOUND_PUNCH_HOO] = 'NES-Kick.ogg',
+    [CHAR_SOUND_PUNCH_WAH] = 'NES-Thwomp.ogg',
+    [CHAR_SOUND_PUNCH_YAH] = 'NES-Thwomp.ogg',
+    [CHAR_SOUND_SO_LONGA_BOWSER] = 'NES-Bowser_Die.ogg',
+    [CHAR_SOUND_TWIRL_BOUNCE] = 'NES-Item.ogg',
+    [CHAR_SOUND_WAAAOOOW] = 'NES-Vine.ogg',
+    [CHAR_SOUND_WAH2] = 'NES-Kick.ogg',
+    [CHAR_SOUND_WHOA] = 'NES-Item.ogg',
+    [CHAR_SOUND_YAHOO] = 'NES-Jump.ogg',
+    [CHAR_SOUND_YAHOO_WAHA_YIPPEE] = 'NES-Jump.ogg',
+    [CHAR_SOUND_YAH_WAH_HOO] = 'NES-Big_Jump.ogg',
+    [CHAR_SOUND_YAWNING] = 'NES-Pause.ogg',
+}
+```
 
 
 ## character_add_caps
@@ -118,14 +118,14 @@ We highly recommend messing around with our [Character Select Template](https://
 | caps | table | Cap | 
 
 **Notes**:
-> ```lua
-> local CAPTABLE_CHAR = {
-> normal = smlua_model_util_get_id("custom_model_cap_normal_geo"),
-> wing = smlua_model_util_get_id("custom_model_cap_wing_geo"),
-> metal = smlua_model_util_get_id("custom_model_cap_metal_geo"),
-> metalWing = smlua_model_util_get_id("custom_model_cap_wing_geo")
-> }
-> ```
+```lua
+local CAPTABLE_CHAR = {
+    normal = smlua_model_util_get_id("custom_model_cap_normal_geo"),
+    wing = smlua_model_util_get_id("custom_model_cap_wing_geo"),
+    metal = smlua_model_util_get_id("custom_model_cap_metal_geo"),
+    metalWing = smlua_model_util_get_id("custom_model_cap_wing_geo")
+}
+```
 
 
 ## character_get_caps
@@ -153,34 +153,34 @@ We highly recommend messing around with our [Character Select Template](https://
 | healthTexture | table/nil | A Table with your Character's Health Textures (Table Shown Below) | 
 
 **Notes**:
-> ```lua
-> local HEALTH_METER_CHAR = {
->     label = {
-> 
+```lua
+local HEALTH_METER_CHAR = {
+    label = {
+
    left = get_texture_info("hp-back-left"),
-> 
+
    right = get_texture_info("hp-back-right"),
->     },
->     pie = {
-> 
+    },
+    pie = {
+
    [1] = get_texture_info("hp-pie-1"),
-> 
+
    [2] = get_texture_info("hp-pie-2"),
-> 
+
    [3] = get_texture_info("hp-pie-3"),
-> 
+
    [4] = get_texture_info("hp-pie-4"),
-> 
+
    [5] = get_texture_info("hp-pie-5"),
-> 
+
    [6] = get_texture_info("hp-pie-6"),
-> 
+
    [7] = get_texture_info("hp-pie-7"),
-> 
+
    [8] = get_texture_info("hp-pie-8"),
->     }
-> }
-> ```
+    }
+}
+```
 
 
 ## character_add_costume_course
@@ -201,12 +201,12 @@ We highly recommend messing around with our [Character Select Template](https://
 | courseTexture | table/nil | A Table with your Character's Health Textures (Table Shown Below) | 
 
 **Notes**:
-> ```lua
-> local COURSE_CHAR = {
->     top = get_texture_info("char-course-top"),
->     bottom = get_texture_info("char-course-bottom"),
-> }
-> ```
+```lua
+local COURSE_CHAR = {
+    top = get_texture_info("char-course-top"),
+    bottom = get_texture_info("char-course-bottom"),
+}
+```
 
 
 ## character_add_celebration_star
@@ -227,18 +227,18 @@ We highly recommend messing around with our [Character Select Template](https://
 | paletteTable | table |  | 
 
 **Notes**:
-> ```lua
-> local PALETTE_CHAR = {
->     [PANTS]  = {r = 0x00, g = 0x00, b = 0xff},
->     [SHIRT]  = {r = 0xff, g = 0x00, b = 0x00},
->     [GLOVES] = {r = 0xff, g = 0xff, b = 0xff},
->     [SHOES]  = {r = 0x72, g = 0x1c, b = 0x0e},
->     [HAIR]   = {r = 0x73, g = 0x06, b = 0x00},
->     [SKIN]   = {r = 0xfe, g = 0xc1, b = 0x79},
->     [CAP]    = {r = 0xff, g = 0x00, b = 0x00},
-> }
-> ```
-> Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
+```lua
+local PALETTE_CHAR = {
+    [PANTS]  = {r = 0x00, g = 0x00, b = 0xff},
+    [SHIRT]  = {r = 0xff, g = 0x00, b = 0x00},
+    [GLOVES] = {r = 0xff, g = 0xff, b = 0xff},
+    [SHOES]  = {r = 0x72, g = 0x1c, b = 0x0e},
+    [HAIR]   = {r = 0x73, g = 0x06, b = 0x00},
+    [SKIN]   = {r = 0xfe, g = 0xc1, b = 0x79},
+    [CAP]    = {r = 0xff, g = 0x00, b = 0x00},
+}
+```
+Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 
 ## character_add_animations
@@ -347,14 +347,14 @@ We highly recommend messing around with our [Character Select Template](https://
 **Returns**: table
 
 **Notes**:
-> Returns the following table (Will differ based on version)
-> ```lua
-> {
->    api = 1,
->    major = 2,
->    minor = 3,
->    indev = true
-> }
+Returns the following table (Will differ based on version)
+```lua
+{
+   api = 1,
+   major = 2,
+   minor = 3,
+   indev = true
+}
 
 
 ## is_menu_open
@@ -468,7 +468,7 @@ We highly recommend messing around with our [Character Select Template](https://
 | name | string |  | 
 
 **Notes**:
-> This function does *NOT* change what NPCs will refer to your character as, this function is intended for Rom-Hack ports with alternate protagonists.
+This function does *NOT* change what NPCs will refer to your character as, this function is intended for Rom-Hack ports with alternate protagonists.
 
 
 # Tables
