@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 04:34:29</sub>
+<sub>Automatic Documentation for character-select-coop written at 05/03/2025 - 05:45:51</sub>
 
 # Character Functions
 ## character_add
@@ -155,20 +155,30 @@ We highly recommend messing around with our [Character Select Template](https://
 **Notes**:
 > ```lua
 > local HEALTH_METER_CHAR = {
-> label = {
-> left = get_texture_info("hp-back-left"),
-> right = get_texture_info("hp-back-right"),
-> },
-> pie = {
-> [1] = get_texture_info("hp-pie-1"),
-> [2] = get_texture_info("hp-pie-2"),
-> [3] = get_texture_info("hp-pie-3"),
-> [4] = get_texture_info("hp-pie-4"),
-> [5] = get_texture_info("hp-pie-5"),
-> [6] = get_texture_info("hp-pie-6"),
-> [7] = get_texture_info("hp-pie-7"),
-> [8] = get_texture_info("hp-pie-8"),
-> }
+>     label = {
+> 
+   left = get_texture_info("hp-back-left"),
+> 
+   right = get_texture_info("hp-back-right"),
+>     },
+>     pie = {
+> 
+   [1] = get_texture_info("hp-pie-1"),
+> 
+   [2] = get_texture_info("hp-pie-2"),
+> 
+   [3] = get_texture_info("hp-pie-3"),
+> 
+   [4] = get_texture_info("hp-pie-4"),
+> 
+   [5] = get_texture_info("hp-pie-5"),
+> 
+   [6] = get_texture_info("hp-pie-6"),
+> 
+   [7] = get_texture_info("hp-pie-7"),
+> 
+   [8] = get_texture_info("hp-pie-8"),
+>     }
 > }
 > ```
 
@@ -193,8 +203,8 @@ We highly recommend messing around with our [Character Select Template](https://
 **Notes**:
 > ```lua
 > local COURSE_CHAR = {
-> top = get_texture_info("char-course-top"),
-> bottom = get_texture_info("char-course-bottom"),
+>     top = get_texture_info("char-course-top"),
+>     bottom = get_texture_info("char-course-bottom"),
 > }
 > ```
 
@@ -219,13 +229,13 @@ We highly recommend messing around with our [Character Select Template](https://
 **Notes**:
 > ```lua
 > local PALETTE_CHAR = {
-> [PANTS]  = {r = 0x00, g = 0x00, b = 0xff},
-> [SHIRT]  = {r = 0xff, g = 0x00, b = 0x00},
-> [GLOVES] = {r = 0xff, g = 0xff, b = 0xff},
-> [SHOES]  = {r = 0x72, g = 0x1c, b = 0x0e},
-> [HAIR]   = {r = 0x73, g = 0x06, b = 0x00},
-> [SKIN]   = {r = 0xfe, g = 0xc1, b = 0x79},
-> [CAP]    = {r = 0xff, g = 0x00, b = 0x00},
+>     [PANTS]  = {r = 0x00, g = 0x00, b = 0xff},
+>     [SHIRT]  = {r = 0xff, g = 0x00, b = 0x00},
+>     [GLOVES] = {r = 0xff, g = 0xff, b = 0xff},
+>     [SHOES]  = {r = 0x72, g = 0x1c, b = 0x0e},
+>     [HAIR]   = {r = 0x73, g = 0x06, b = 0x00},
+>     [SKIN]   = {r = 0xfe, g = 0xc1, b = 0x79},
+>     [CAP]    = {r = 0xff, g = 0x00, b = 0x00},
 > }
 > ```
 > Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
@@ -340,10 +350,10 @@ We highly recommend messing around with our [Character Select Template](https://
 > Returns the following table (Will differ based on version)
 > ```lua
 > {
-> api = 1,
-> major = 2,
-> minor = 3,
-> indev = true
+>    api = 1,
+>    major = 2,
+>    minor = 3,
+>    indev = true
 > }
 
 
