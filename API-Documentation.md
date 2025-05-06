@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `05/06/2025 - 08:23:11 AM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `05/06/2025 - 09:45:01 AM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -23,7 +23,7 @@ We highly recommend messing around with our [Character Select Template](https://
 
 
 ## character_add_costume
-`charSelect.character_add_costume` - v? - A function that adds a Costume to an Existing Character, all inputs mimic [`character_edit()`](#character_edit)
+`charSelect.character_add_costume` - v1.11 - A function that adds a Costume to an Existing Character, all inputs mimic [`character_edit()`](#character_edit)
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -42,7 +42,7 @@ We highly recommend messing around with our [Character Select Template](https://
 
 
 ## character_edit_costume
-`charSelect.character_edit_costume` - v? - A function that Edits an existing Costume
+`charSelect.character_edit_costume` - v1.11 - A function that Edits an existing Costume
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -60,7 +60,7 @@ We highly recommend messing around with our [Character Select Template](https://
 
 
 ## character_edit
-`charSelect.character_edit` - v? - A function that Edits an Existing Character
+`charSelect.character_edit` - v1 - A function that Edits an Existing Character
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -77,7 +77,7 @@ We highly recommend messing around with our [Character Select Template](https://
 
 
 ## character_add_voice
-`charSelect.character_add_voice` - v? - A function that adds a voice table to a character
+`charSelect.character_add_voice` - v1.5 - A function that adds a voice table to a character
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -85,6 +85,9 @@ We highly recommend messing around with our [Character Select Template](https://
 | clips | table | A Table with your Character's Sound File Names | 
 
 **Notes**:
+In order for sound files to function, please run [`config_character_sounds()`](#config_character_sounds) in your pack
+---@note
+Table Example:
 ```lua
 local VOICETABLE_CHAR = {
     [CHAR_SOUND_ATTACKED] = 'NES-Hit.ogg',
@@ -118,7 +121,7 @@ local VOICETABLE_CHAR = {
 
 
 ## character_add_caps
-`charSelect.character_add_caps` - v? - A function that adds a caps table to a character
+`charSelect.character_add_caps` - v1.6 - A function that adds a caps table to a character
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -137,7 +140,7 @@ local CAPTABLE_CHAR = {
 
 
 ## character_get_caps
-`charSelect.character_get_caps` - v? - A function that gets a model's cap table
+`charSelect.character_get_caps` - v1.13 - A function that gets a model's cap table
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -146,7 +149,7 @@ local CAPTABLE_CHAR = {
 
 
 ## character_add_costume_health_meter
-`charSelect.character_add_costume_health_meter` - v? - A function that adds health meter textures to a costume
+`charSelect.character_add_costume_health_meter` - v1.12 - A function that adds health meter textures to a costume
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -157,7 +160,7 @@ local CAPTABLE_CHAR = {
 
 
 ## character_add_health_meter
-`charSelect.character_add_health_meter` - v? - A function that adds health meter textures to a character
+`charSelect.character_add_health_meter` - v1.9 - A function that adds health meter textures to a character
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -186,7 +189,7 @@ local HEALTH_METER_CHAR = {
 
 
 ## character_add_costume_course
-`charSelect.character_add_costume_course` - v? - A function that adds course textures to a costume in the Star Select
+`charSelect.character_add_costume_course` - v1.12 - A function that adds course textures to a costume in the Star Select
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -197,7 +200,7 @@ local HEALTH_METER_CHAR = {
 
 
 ## character_add_course
-`charSelect.character_add_course` - v? - A function that adds course textures to a character in the Star Select
+`charSelect.character_add_course` - v1.12 - A function that adds course textures to a character in the Star Select
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -214,7 +217,7 @@ local COURSE_CHAR = {
 
 
 ## character_add_celebration_star
-`charSelect.character_add_celebration_star` - v? - A function that adds a celebration star model to a character
+`charSelect.character_add_celebration_star` - v1.7 - A function that adds a celebration star model to a character
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -225,7 +228,7 @@ local COURSE_CHAR = {
 
 
 ## character_add_palette_preset
-`charSelect.character_add_palette_preset` - v? - A function that adds a palette preset to a character
+`charSelect.character_add_palette_preset` - v1.8 - A function that adds a palette preset to a character
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -249,7 +252,7 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 
 ## character_add_animations
-`charSelect.character_add_animations` - v? - A function that adds animations to a model
+`charSelect.character_add_animations` - v1.10 - A function that adds animations to a model
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -259,7 +262,7 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 
 ## character_get_animations
-`charSelect.character_get_animations` - v? - A function that gets any animation table from a model
+`charSelect.character_get_animations` - v1.10 - A function that gets any animation table from a model
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -268,7 +271,7 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 
 ## character_get_current_table
-`charSelect.character_get_current_table` - v? - A function that gets a character's full Character Select Table
+`charSelect.character_get_current_table` - v1 - A function that gets a character's full Character Select Table
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -280,7 +283,7 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 
 ## character_get_full_table
-`charSelect.character_get_full_table` - v? - A function that gets Character Select's Entire Character Table
+`charSelect.character_get_full_table` - v1.11.1 - A function that gets Character Select's Entire Character Table
 
 
 **Returns**: table
@@ -288,19 +291,24 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 
 ## character_get_current_number
-`charSelect.character_get_current_number` - v? - A function that gets the current character's table position in CS
+`charSelect.character_get_current_number` - v1 - A function that gets the current character's table position in CS
 
 
 
 
 ## character_get_current_costume
-`charSelect.character_get_current_costume` - v? - A function that gets the current costumes's table position in CS
+`charSelect.character_get_current_costume` - v1.12 - A function that gets the current costumes's table position in CS
 
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer/nil |  | 
+
+**Returns**: integer|nil
 
 
 
 ## character_set_current_number
-`charSelect.character_set_current_number` - v? - A function that sets the current character based only table position
+`charSelect.character_set_current_number` - v1.9 - A function that sets the current character based only table position
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -309,19 +317,19 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 
 ## character_get_current_palette
-`charSelect.character_get_current_palette` - v? - A function that gets the current character's palette data
+`charSelect.character_get_current_palette` - v1.12 - A function that gets the current character's palette data
 
 
 
 
 ## character_get_current_palette_number
-`charSelect.character_get_current_palette_number` - v? - A function that gets the current character's palette number
+`charSelect.character_get_current_palette_number` - v1.12 - A function that gets the current character's palette number
 
 
 
 
 ## character_get_number_from_string
-`charSelect.character_get_number_from_string` - v? - A function that searches for a character's table posision based on name
+`charSelect.character_get_number_from_string` - v1 - A function that searches for a character's table posision based on name
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -330,7 +338,7 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 
 ## character_get_voice
-`charSelect.character_get_voice` - v? - A function that gets the current character's voice table
+`charSelect.character_get_voice` - v1.5 - A function that gets the current character's voice table
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -339,7 +347,7 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 
 ## character_get_life_icon
-`charSelect.character_get_life_icon` - v? - A function that gets a persons life icon texture / string based off of local index
+`charSelect.character_get_life_icon` - v1.7 - A function that gets a persons life icon texture / string based off of local index
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -352,7 +360,7 @@ This assumes multiple characters will not have the same model, Icons can only be
 
 
 ## character_render_life_icon
-`charSelect.character_render_life_icon` - v? - A function that renders a persons life icon texture / string based off of local index
+`charSelect.character_render_life_icon` - v1.11 - A function that renders a persons life icon texture / string based off of local index
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -364,7 +372,7 @@ This assumes multiple characters will not have the same model, Icons can only be
 
 
 ## character_render_life_icon_interpolated
-`charSelect.character_render_life_icon_interpolated` - v? - A function that acts as [`character_render_life_icon()`](#character_render_life_icon) with support for interpolation
+`charSelect.character_render_life_icon_interpolated` - v1.13 - A function that acts as [`character_render_life_icon()`](#character_render_life_icon) with support for interpolation
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -379,7 +387,7 @@ This assumes multiple characters will not have the same model, Icons can only be
 
 
 ## character_get_star_icon
-`charSelect.character_get_star_icon` - v? - A function that gets a persons star icon texture / string based off of local index
+`charSelect.character_get_star_icon` - v1.8 - A function that gets a persons star icon texture / string based off of local index
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -392,7 +400,7 @@ This assumes multiple characters will not have the same model, Icons can only be
 
 
 ## character_render_star_icon
-`charSelect.character_render_star_icon` - v? - A function that renders a persons star icon texture / string based off of local index
+`charSelect.character_render_star_icon` - v1.11 - A function that renders a persons star icon texture / string based off of local index
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -404,7 +412,7 @@ This assumes multiple characters will not have the same model, Icons can only be
 
 
 ## character_render_star_icon_interpolated
-`charSelect.character_render_star_icon_interpolated` - v? - A function that acts as [`character_render_star_icon()`](#character_render_star_icon) with support for interpolation
+`charSelect.character_render_star_icon_interpolated` - v1.13 - A function that acts as [`character_render_star_icon()`](#character_render_star_icon) with support for interpolation
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -419,7 +427,7 @@ This assumes multiple characters will not have the same model, Icons can only be
 
 
 ## character_get_health_meter
-`charSelect.character_get_health_meter` - v? - A function that gets a persons health meter texture table (example of which is at [`character_add_health_meter()`](#character_add_health_meter))
+`charSelect.character_get_health_meter` - v1.12 - A function that gets a persons health meter texture table (example of which is at [`character_add_health_meter()`](#character_add_health_meter))
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -432,7 +440,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 
 ## character_render_health_meter
-`charSelect.character_render_health_meter` - v? - A function that renders a persons health meter texture table
+`charSelect.character_render_health_meter` - v1.12 - A function that renders a persons health meter texture table
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -445,7 +453,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 
 ## character_set_locked
-`charSelect.character_set_locked` - v? - A function that locks a character under an unlock condition
+`charSelect.character_set_locked` - v1.10 - A function that locks a character under an unlock condition
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -456,7 +464,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 
 ## character_set_category
-`charSelect.character_set_category` - v? - A function that sets a character under a specific category
+`charSelect.character_set_category` - v1.14 - A function that sets a character under a specific category
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -467,7 +475,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 # Menu Functions
 ## header_set_texture
-`charSelect.header_set_texture` - v? - A function that sets the big "Character Select" texture in the Character Select Menu
+`charSelect.header_set_texture` - v1.7 - A function that sets the big "Character Select" texture in the Character Select Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -476,7 +484,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 
 ## version_get
-`charSelect.version_get` - v? - A function that returns the version string
+`charSelect.version_get` - v1 - A function that returns the version string
 
 
 **Returns**: string - `"v1.2.3"`
@@ -484,7 +492,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 
 ## version_get_full
-`charSelect.version_get_full` - v? - A function that returns the version in table format
+`charSelect.version_get_full` - v1.11 - A function that returns the version in table format
 
 
 **Returns**: table
@@ -502,7 +510,7 @@ Returns the following table (Will differ based on version)
 
 
 ## is_menu_open
-`charSelect.is_menu_open` - v? - A function that checks is the Character Select Menu is currently open
+`charSelect.is_menu_open` - v1 - A function that checks is the Character Select Menu is currently open
 
 
 **Returns**: boolean
@@ -510,7 +518,7 @@ Returns the following table (Will differ based on version)
 
 
 ## set_menu_open
-`charSelect.set_menu_open` - v? - A function that forces they Character Select Menu state
+`charSelect.set_menu_open` - v1.8 - A function that forces they Character Select Menu state
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -519,7 +527,7 @@ Returns the following table (Will differ based on version)
 
 
 ## get_menu_color
-`charSelect.get_menu_color` - v? - A function that gets Character Select's current Menu color
+`charSelect.get_menu_color` - v1.8 - A function that gets Character Select's current Menu color
 
 
 **Returns**: table
@@ -528,7 +536,7 @@ Returns the following table (Will differ based on version)
 
 # HUD Element Functions
 ## hud_hide_element
-`charSelect.hud_hide_element` - v? - Hides the specified custom hud element
+`charSelect.hud_hide_element` - v1.5 - Hides the specified custom hud element
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -537,7 +545,7 @@ Returns the following table (Will differ based on version)
 
 
 ## hud_show_element
-`charSelect.hud_show_element` - v? - Shows the specified custom hud element
+`charSelect.hud_show_element` - v1.5 - Shows the specified custom hud element
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -546,7 +554,7 @@ Returns the following table (Will differ based on version)
 
 
 ## hud_get_element
-`charSelect.hud_get_element` - v? - Gets the specified custom hud element's state
+`charSelect.hud_get_element` - v1.5 - Gets the specified custom hud element's state
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -557,7 +565,7 @@ Returns the following table (Will differ based on version)
 
 
 ## is_options_open
-`charSelect.is_options_open` - v? - A function that checks if the options menu is open inside of the CS menu
+`charSelect.is_options_open` - v1 - A function that checks if the options menu is open inside of the CS menu
 
 
 **Returns**: boolean
@@ -565,7 +573,7 @@ Returns the following table (Will differ based on version)
 
 
 ## credit_add
-`charSelect.credit_add` - v? - A function that adds a line of credit to the CS Options' Credit section
+`charSelect.credit_add` - v1.10 - A function that adds a line of credit to the CS Options' Credit section
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -576,7 +584,7 @@ Returns the following table (Will differ based on version)
 
 
 ## restrict_palettes
-`charSelect.restrict_palettes` - v? - A function that sets if palettes are restricted (Default `false` unless a mod with the incompatible `gamemode` is on)
+`charSelect.restrict_palettes` - v1.8 - A function that sets if palettes are restricted (Default `false` unless a mod with the incompatible `gamemode` is on)
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -585,7 +593,7 @@ Returns the following table (Will differ based on version)
 
 
 ## restrict_movesets
-`charSelect.restrict_movesets` - v? - A function that sets if movesets are restricted (Default `false`)
+`charSelect.restrict_movesets` - v1.10 - A function that sets if movesets are restricted (Default `false`)
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -594,7 +602,7 @@ Returns the following table (Will differ based on version)
 
 
 ## add_option
-`charSelect.add_option` - v? - A function that adds an option to the Character Select Options Menu
+`charSelect.add_option` - v1.9 - A function that adds an option to the Character Select Options Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -610,7 +618,7 @@ Returns the following table (Will differ based on version)
 
 
 ## get_option
-`charSelect.get_option` - v? - A function that gets an option's data from the Character Select Options Menu
+`charSelect.get_option` - v1.9 - A function that gets an option's data from the Character Select Options Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -621,7 +629,7 @@ Returns the following table (Will differ based on version)
 
 
 ## get_options_status
-`charSelect.get_options_status` - v? - A function that gets an option's status from the Character Select Options Menu
+`charSelect.get_options_status` - v1.9 - A function that gets an option's status from the Character Select Options Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -632,7 +640,7 @@ Returns the following table (Will differ based on version)
 
 
 ## set_options_status
-`charSelect.set_options_status` - v? - A function that sets an option's status from the Character Select Options Menu
+`charSelect.set_options_status` - v1.9 - A function that sets an option's status from the Character Select Options Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -643,7 +651,7 @@ Returns the following table (Will differ based on version)
 
 # Misc
 ## dialog_set_replace_name
-`charSelect.dialog_set_replace_name` - v? - A function that sets the name to be replaced in Dialog, Default is `"Mario"`
+`charSelect.dialog_set_replace_name` - v1.10 - A function that sets the name to be replaced in Dialog, Default is `"Mario"`
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -653,34 +661,43 @@ Returns the following table (Will differ based on version)
 This function does *NOT* change what NPCs will refer to your character as, this function is intended for Rom-Hack ports with alternate protagonists.
 
 
+## update_preset_palette
+`charSelect.update_preset_palette` - v1.11 - A function that sets the preset palette for a network player forcefully
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| np | NetworkPlayer |  | 
+
+
+
 # Tables
 ## optionTableRef
-`charSelect.optionTableRef` - v? - The "Reference Sheet" or IDs for all of Character Select's Options
+`charSelect.optionTableRef` - v1 - The "Reference Sheet" or IDs for all of Character Select's Options
 
 
 
 
 ## controller
-`charSelect.controller` - v? - The info for inputs from `gMarioStates[0]` before Character Select's Menu cancels inputs
+`charSelect.controller` - v1 - The info for inputs from `gMarioStates[0]` before Character Select's Menu cancels inputs
 
 
 
 
 ## gCSPlayers
-`charSelect.gCSPlayers` - v? - A table containing player info from Character Select's custom networking system
+`charSelect.gCSPlayers` - v1.11.1 - A table containing player info from Character Select's custom networking system
 
 
 
 
 ## CUTSCENE_CS_MENU
-`charSelect.CUTSCENE_CS_MENU` - v? - The ID for Character Select's Menu "Cutscene"
+`charSelect.CUTSCENE_CS_MENU` - v1 - The ID for Character Select's Menu "Cutscene"
 
 
 
 
 # Character Select Hooks
 ## hook_allow_menu_open
-`charSelect.hook_allow_menu_open` - v? - A function that allows you to add a condition for if the CS Menu can be opened
+`charSelect.hook_allow_menu_open` - v1 - A function that allows you to add a condition for if the CS Menu can be opened
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -689,7 +706,7 @@ This function does *NOT* change what NPCs will refer to your character as, this 
 
 
 ## hook_render_in_menu
-`charSelect.hook_render_in_menu` - v? - A function that allows you to render HUD Elements in the menu (Behind transistions such as Option and going in/out of menu)
+`charSelect.hook_render_in_menu` - v1.5 - A function that allows you to render HUD Elements in the menu (Behind transistions such as Option and going in/out of menu)
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -697,8 +714,14 @@ This function does *NOT* change what NPCs will refer to your character as, this 
 
 
 
+## config_character_sounds
+`charSelect.config_character_sounds` - v1.12 - A function that adds the necessary hooks in order for your pack to have function voicelines
+
+
+
+
 ## character_hook_moveset
-`charSelect.character_hook_moveset` - v? - A function that allows you to hook a function, much like hook_event, to a specific character number
+`charSelect.character_hook_moveset` - v1.10 - A function that allows you to hook a function, much like hook_event, to a specific character number
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -709,7 +732,7 @@ This function does *NOT* change what NPCs will refer to your character as, this 
 
 
 ## character_get_moveset
-`charSelect.character_get_moveset` - v? - A function that returns the Character's moveset functions
+`charSelect.character_get_moveset` - v1.14 - A function that returns the Character's moveset functions
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
