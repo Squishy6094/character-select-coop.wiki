@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `05/03/2025 - 06:22:35 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `05/06/2025 - 08:23:11 AM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -335,6 +335,112 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | m | MarioState |  | 
+
+
+
+## character_get_life_icon
+`charSelect.character_get_life_icon` - v? - A function that gets a persons life icon texture / string based off of local index
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer |  | 
+
+**Returns**: TextureInfo|string
+
+**Notes**:
+This assumes multiple characters will not have the same model, Icons can only be seen by users who have the character avalible to them. This function can return nil. if this is the case, render `djui_hud_print_text("?", x, y, 1)`
+
+
+## character_render_life_icon
+`charSelect.character_render_life_icon` - v? - A function that renders a persons life icon texture / string based off of local index
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer |  | 
+| x | integer |  | 
+| y | integer |  | 
+| scale | integer |  | 
+
+
+
+## character_render_life_icon_interpolated
+`charSelect.character_render_life_icon_interpolated` - v? - A function that acts as [`character_render_life_icon()`](#character_render_life_icon) with support for interpolation
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer |  | 
+| prevX | integer |  | 
+| prevY | integer |  | 
+| prevScale | integer |  | 
+| x | integer |  | 
+| y | integer |  | 
+| scale | integer |  | 
+
+
+
+## character_get_star_icon
+`charSelect.character_get_star_icon` - v? - A function that gets a persons star icon texture / string based off of local index
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer |  | 
+
+**Returns**: TextureInfo
+
+**Notes**:
+This assumes multiple characters will not have the same model, Icons can only be seen by users who have the character avalible to them
+
+
+## character_render_star_icon
+`charSelect.character_render_star_icon` - v? - A function that renders a persons star icon texture / string based off of local index
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer |  | 
+| x | integer |  | 
+| y | integer |  | 
+| scale | integer |  | 
+
+
+
+## character_render_star_icon_interpolated
+`charSelect.character_render_star_icon_interpolated` - v? - A function that acts as [`character_render_star_icon()`](#character_render_star_icon) with support for interpolation
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer |  | 
+| prevX | integer |  | 
+| prevY | integer |  | 
+| prevScale | integer |  | 
+| x | integer |  | 
+| y | integer |  | 
+| scale | integer |  | 
+
+
+
+## character_get_health_meter
+`charSelect.character_get_health_meter` - v? - A function that gets a persons health meter texture table (example of which is at [`character_add_health_meter()`](#character_add_health_meter))
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer |  | 
+
+**Returns**: table
+
+**Notes**:
+This assumes multiple characters will not have the same model, Meters can only be seen by users who have the character avalible to them
+
+
+## character_render_health_meter
+`charSelect.character_render_health_meter` - v? - A function that renders a persons health meter texture table
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer |  | 
+| x | integer |  | 
+| y | integer |  | 
+| scaleX | integer |  | 
+| scaleY | integer |  | 
 
 
 
