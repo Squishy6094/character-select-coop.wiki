@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `05/06/2025 - 09:45:01 AM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `05/07/2025 - 02:27:50 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -691,6 +691,12 @@ This function does *NOT* change what NPCs will refer to your character as, this 
 
 ## CUTSCENE_CS_MENU
 `charSelect.CUTSCENE_CS_MENU` - v1 - The ID for Character Select's Menu "Cutscene"
+
+
+
+
+## CS_ANIM_MENU
+`charSelect.CS_ANIM_MENU` - v1.14 - The ID for Character Select's Menu Animation ID, Used in combination with [`character_add_animations()`](#character_add_animations) to display a specific pose in the menu.
 
 
 
