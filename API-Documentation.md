@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `05/13/2025 - 01:32:54 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `05/15/2025 - 01:25:17 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -459,7 +459,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 | ----- | ----- | ----- |
 | charNum | integer/nil | The number of the Character you want to Lock | 
 | unlockCondition | function/boolean/nil | The condition for if the character stays locked | 
-| notify | boolean/nil | Wheather Character Select should notify the user when the character is unlocked | 
+| notify | boolean/nil | Toggles whether Character Select should notify the user when the character is unlocked | 
 
 
 
@@ -611,7 +611,7 @@ Returns the following table (Will differ based on version)
 | toggleMax | number/nil | The max number the option can be toggled to (Defaults to `1`) | 
 | toggleNames | table/nil | A table of strings, each entry being for a toggle's name `{"Off", "On"}` | 
 | description | table/nil | A table of strings, each entry being a new line `{"This toggle allows your", "character to feel everything."}` | 
-| save | boolean/nil | Wheather the option retains between sessions (Defaults to `true`) | 
+| save | boolean/nil | Toggles whether the option retains between sessions (Defaults to `true`) | 
 
 **Returns**: number - The table position of the option added
 
