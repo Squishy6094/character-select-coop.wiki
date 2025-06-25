@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `06/22/2025 - 08:02:04 AM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `06/25/2025 - 06:09:03 AM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -9,14 +9,14 @@ We highly recommend messing around with our [Character Select Template](https://
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| name | string/nil | `"Custom Model"` | 
-| description | table/string/nil | `{"string"}` | 
-| credit | string/nil | `"You!"`, Credit the creators | 
-| color | Color/string/nil | `{r, g, b}` | 
-| modelInfo | ModelExtendedId/integer/nil | Use `smlua_model_util_get_id` | 
-| forceChar | CharacterType/nil | Character Type, such as `CT_MARIO` | 
-| lifeIcon | TextureInfo/string/nil | Use get_texture_info | 
-| camScale | integer/nil | Zooms the camera based on a multiplier (Default `1`) | 
+| name | string? | `"Custom Model"` | 
+| description | table/string? | `{"string"}` | 
+| credit | string? | `"You!"`, Credit the creators | 
+| color | Color/string? | `{r, g, b}` | 
+| modelInfo | ModelExtendedId/integer? | Use `smlua_model_util_get_id` | 
+| forceChar | CharacterType? | Character Type, such as `CT_MARIO` | 
+| lifeIcon | TextureInfo/string? | Use get_texture_info | 
+| camScale | integer? | Zooms the camera based on a multiplier (Default `1`) | 
 
 **Returns**: integer - The index of the character in the character table
 
@@ -28,16 +28,16 @@ We highly recommend messing around with our [Character Select Template](https://
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to add a costume to | 
-| name | string/nil | `"Custom Model"` | 
-| description | table/string/nil | `{"string"}` | 
-| credit | string/nil | `"You!"`, Credit the creators | 
-| color | Color/string/nil | `{r, g, b}` | 
-| modelInfo | ModelExtendedId/integer/nil | Use `smlua_model_util_get_id` | 
-| forceChar | CharacterType/nil | Character Type, such as `CT_MARIO` | 
-| lifeIcon | TextureInfo/string/nil | Use get_texture_info | 
-| camScale | integer/nil | Zooms the camera based on a multiplier (Default `1`) | 
+| name | string? | `"Custom Model"` | 
+| description | table/string? | `{"string"}` | 
+| credit | string? | `"You!"`, Credit the creators | 
+| color | Color/string? | `{r, g, b}` | 
+| modelInfo | ModelExtendedId/integer? | Use `smlua_model_util_get_id` | 
+| forceChar | CharacterType? | Character Type, such as `CT_MARIO` | 
+| lifeIcon | TextureInfo/string? | Use get_texture_info | 
+| camScale | integer? | Zooms the camera based on a multiplier (Default `1`) | 
 
-**Returns**: integer - The index of the costume in the character's table
+**Returns**: integer? - The index of the costume in the character's table
 
 
 
@@ -48,14 +48,14 @@ We highly recommend messing around with our [Character Select Template](https://
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to edit the costume of | 
 | charAlt | integer | The number/table position of the Costume you want to edit, this can be found by making a variable equal | 
-| name | string/nil | `"Custom Model"` | 
-| description | table/string/nil | `{"string"}` | 
-| credit | string/nil | `"You!"`, Credit the creators | 
-| color | Color/string/nil | `{r, g, b}` | 
-| modelInfo | ModelExtendedId/integer/nil | Use `smlua_model_util_get_id` | 
-| forceChar | CharacterType/nil | Character Type, such as `CT_MARIO` | 
-| lifeIcon | TextureInfo/string/nil | Use get_texture_info | 
-| camScale | integer/nil | Zooms the camera based on a multiplier (Default `1`) | 
+| name | string? | `"Custom Model"` | 
+| description | table/string? | `{"string"}` | 
+| credit | string? | `"You!"`, Credit the creators | 
+| color | Color/string? | `{r, g, b}` | 
+| modelInfo | ModelExtendedId/integer? | Use `smlua_model_util_get_id` | 
+| forceChar | CharacterType? | Character Type, such as `CT_MARIO` | 
+| lifeIcon | TextureInfo/string? | Use get_texture_info | 
+| camScale | integer? | Zooms the camera based on a multiplier (Default `1`) | 
 
 
 
@@ -65,14 +65,14 @@ We highly recommend messing around with our [Character Select Template](https://
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to edit | 
-| name | string/nil | `"Custom Model"` | 
-| description | table/string/nil | `{"string"}` | 
-| credit | string/nil | `"You!"`, Credit the creators | 
-| color | Color/string/nil | `{r, g, b}` | 
-| modelInfo | ModelExtendedId/integer/nil | Use `smlua_model_util_get_id` | 
-| forceChar | CharacterType/nil | Character Type, such as `CT_MARIO` | 
-| lifeIcon | TextureInfo/string/nil | Use get_texture_info | 
-| camScale | integer/nil | Zooms the camera based on a multiplier (Default `1`) | 
+| name | string? | `"Custom Model"` | 
+| description | table/string? | `{"string"}` | 
+| credit | string? | `"You!"`, Credit the creators | 
+| color | Color/string? | `{r, g, b}` | 
+| modelInfo | ModelExtendedId/integer? | Use `smlua_model_util_get_id` | 
+| forceChar | CharacterType? | Character Type, such as `CT_MARIO` | 
+| lifeIcon | TextureInfo/string? | Use get_texture_info | 
+| camScale | integer? | Zooms the camera based on a multiplier (Default `1`) | 
 
 
 
@@ -144,7 +144,7 @@ local CAPTABLE_CHAR = {
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| modelInfo | ModelExtendedId/integer/nil | Model Information Received from smlua_model_util_get_id | 
+| modelInfo | ModelExtendedId/integer? | Model Information Received from smlua_model_util_get_id | 
 
 
 
@@ -155,7 +155,7 @@ local CAPTABLE_CHAR = {
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to add a meter to | 
 | charAlt | integer | The number/table position of the Costume you want to add a meter to | 
-| healthTexture | table/nil | A Table with your Character's Health Textures (Table Shown in [`character_add_health_meter()`](#character_add_health_meter)) | 
+| healthTexture | table? | A Table with your Character's Health Textures (Table Shown in [`character_add_health_meter()`](#character_add_health_meter)) | 
 
 
 
@@ -165,7 +165,7 @@ local CAPTABLE_CHAR = {
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to add a meter to | 
-| healthTexture | table/nil | A Table with your Character's Health Textures (Table Shown Below) | 
+| healthTexture | table? | A Table with your Character's Health Textures (Table Shown Below) | 
 
 **Notes**:
 ```lua
@@ -195,7 +195,7 @@ local HEALTH_METER_CHAR = {
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to add a course textures to | 
 | charAlt | integer | The number/table position of the Costume you want to add a course textures to | 
-| courseTexture | table/nil | A Table with your Character's Health Textures (Table Shown in [`character_add_course()`](#character_add_course)) | 
+| courseTexture | table? | A Table with your Character's Health Textures (Table Shown in [`character_add_course()`](#character_add_course)) | 
 
 
 
@@ -205,7 +205,7 @@ local HEALTH_METER_CHAR = {
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to add a course textures to | 
-| courseTexture | table/nil | A Table with your Character's Health Textures (Table Shown Below) | 
+| courseTexture | table? | A Table with your Character's Health Textures (Table Shown Below) | 
 
 **Notes**:
 ```lua
@@ -223,7 +223,7 @@ local COURSE_CHAR = {
 | ----- | ----- | ----- |
 | modelInfo | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
 | starModel | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
-| starIcon | TextureInfo/nil | Texture Information Received from get_texture_info() | 
+| starIcon | TextureInfo? | Texture Information Received from get_texture_info() | 
 
 
 
@@ -234,7 +234,7 @@ local COURSE_CHAR = {
 | ----- | ----- | ----- |
 | modelInfo | ModelExtendedId/integer |  | 
 | paletteTable | table |  | 
-| paletteName | string/nil |  | 
+| paletteName | string? |  | 
 
 **Notes**:
 ```lua
@@ -275,8 +275,8 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| tablePos | integer/nil |  | 
-| charAlt | integer/nil |  | 
+| tablePos | integer? |  | 
+| charAlt | integer? |  | 
 
 **Returns**: CharacterTable
 
@@ -301,9 +301,9 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| localIndex | integer/nil |  | 
+| localIndex | integer? |  | 
 
-**Returns**: integer|nil
+**Returns**: integer?
 
 
 
@@ -312,7 +312,7 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer/nil |  | 
+| charNum | integer? |  | 
 
 
 
@@ -457,9 +457,9 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer/nil | The number of the Character you want to Lock | 
-| unlockCondition | function/boolean/nil | The condition for if the character stays locked | 
-| notify | boolean/nil | Toggles whether Character Select should notify the user when the character is unlocked | 
+| charNum | integer? | The number of the Character you want to Lock | 
+| unlockCondition | function/boolean? | The condition for if the character stays locked | 
+| notify | boolean? | Toggles whether Character Select should notify the user when the character is unlocked | 
 
 
 
@@ -468,7 +468,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer/nil | The number of the Character you want to Lock | 
+| charNum | integer? | The number of the Character you want to Lock | 
 | category | string | The Category Name (Will create a new category if category does not exist) | 
 
 
@@ -479,7 +479,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| texture | TextureInfo/nil |  | 
+| texture | TextureInfo? |  | 
 
 
 
@@ -522,7 +522,7 @@ Returns the following table (Will differ based on version)
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| bool | boolean/nil | Sets if the menu is open | 
+| bool | boolean? | Sets if the menu is open | 
 
 
 
@@ -623,11 +623,11 @@ Returns the following table (Will differ based on version)
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | name | string | The Name of the Option | 
-| toggleDefault | number/nil | The default number that the option toggles to (Defaults to `0`) | 
-| toggleMax | number/nil | The max number the option can be toggled to (Defaults to `1`) | 
-| toggleNames | table/nil | A table of strings, each entry being for a toggle's name `{"Off", "On"}` | 
-| description | table/nil | A table of strings, each entry being a new line `{"This toggle allows your", "character to feel everything."}` | 
-| save | boolean/nil | Toggles whether the option retains between sessions (Defaults to `true`) | 
+| toggleDefault | number? | The default number that the option toggles to (Defaults to `0`) | 
+| toggleMax | number? | The max number the option can be toggled to (Defaults to `1`) | 
+| toggleNames | table? | A table of strings, each entry being for a toggle's name `{"Off", "On"}` | 
+| description | table? | A table of strings, each entry being a new line `{"This toggle allows your", "character to feel everything."}` | 
+| save | boolean? | Toggles whether the option retains between sessions (Defaults to `true`) | 
 
 **Returns**: number - The table position of the option added
 
@@ -640,7 +640,7 @@ Returns the following table (Will differ based on version)
 | ----- | ----- | ----- |
 | tableNum | integer | The table position of the option | 
 
-**Returns**: table|nil
+**Returns**: table?
 
 
 
@@ -651,7 +651,7 @@ Returns the following table (Will differ based on version)
 | ----- | ----- | ----- |
 | tableNum | integer | The table position of the option | 
 
-**Returns**: number|nil
+**Returns**: number?
 
 
 
@@ -747,7 +747,7 @@ This function does *NOT* change what NPCs will refer to your character as, this 
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer/nil |  | 
+| charNum | integer? |  | 
 | hookEventType | LuaHookedEventType/integer | The hook event tied to a specific character. Supports the following hooks: `HOOK_MARIO_UPDATE`, `HOOK_BEFORE_MARIO_UPDATE`, `HOOK_BEFORE_PHYS_STEP`, `HOOK_ALLOW_PVP_ATTACK`, `HOOK_ON_PVP_ATTACK`, `HOOK_ON_INTERACT`, `HOOK_ALLOW_INTERACT`, `HOOK_ON_SET_MARIO_ACTION`, `HOOK_BEFORE_SET_MARIO_ACTION`, `HOOK_ON_DEATH`, `HOOK_ON_HUD_RENDER`, `HOOK_ON_HUD_RENDER_BEHIND`, `HOOK_ON_LEVEL_INIT`, `HOOK_ON_SYNC_VALID`, `HOOK_ON_OBJECT_RENDER`, `HOOK_ALLOW_FORCE_WATER_ACTION` ` | 
 | func | function |  | 
 
