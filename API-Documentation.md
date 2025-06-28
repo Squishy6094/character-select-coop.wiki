@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/character-select-coop/raw/main/char-select-template.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `06/27/2025 - 11:20:17 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `06/28/2025 - 11:52:10 AM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -188,19 +188,19 @@ local HEALTH_METER_CHAR = {
 ```
 
 
-## character_add_costume_course
-`charSelect.character_add_costume_course` - v1.12 - A function that adds course textures to a costume in the Star Select
+## character_add_costume_course_texture
+`charSelect.character_add_costume_course_texture` - v1.12 - A function that adds course textures to a costume in the Star Select
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to add a course textures to | 
 | charAlt | integer | The number/table position of the Costume you want to add a course textures to | 
-| courseTexture | table? | A Table with your Character's Health Textures (Table Shown in [`character_add_course()`](#character_add_course)) | 
+| courseTexture | table? | A Table with your Character's Health Textures (Table Shown in character_add_course) | 
 
 
 
-## character_add_course
-`charSelect.character_add_course` - v1.12 - A function that adds course textures to a character in the Star Select
+## character_add_course_texture
+`charSelect.character_add_course_texture` - v1.12 - A function that adds course textures to a character in the Star Select
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
