@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template/archive/refs/heads/main.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/02/2025 - 05:40:35 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/02/2025 - 11:34:47 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -749,14 +749,14 @@ This function does *NOT* change what NPCs will refer to your character as, this 
 
 
 ## hook_on_character_change
-`charSelect.hook_on_character_change` - v1.14.2 - A function that allows you to render HUD Elements in the menu (Behind transistions such as Option and going in/out of menu)
+`charSelect.hook_on_character_change` - v1.14.2 - A function that runs the inputted function when the character is changed
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | func | function |  | 
 
 **Notes**:
-Function gives `currChar` and `prevChar`
+Function gives `currChar` and `prevChar` as function inputs
 
 
 ## config_character_sounds
