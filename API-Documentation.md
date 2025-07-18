@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template/archive/refs/heads/main.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/11/2025 - 02:59:07 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/18/2025 - 01:12:46 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -646,13 +646,13 @@ Returns the following table (Will differ based on version)
 
 
 ## get_option
-`charSelect.get_option` - v1.9 - A function that gets an option's data from the Character Select Options Menu
+`charSelect.get_option` - v1.9 - A function that gets an option's status from the Character Select Options Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | tableNum | integer | The table position of the option | 
 
-**Returns**: table?
+**Returns**: number?
 
 
 
