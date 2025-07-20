@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template/archive/refs/heads/main.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/18/2025 - 01:12:46 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/20/2025 - 11:51:19 AM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -614,7 +614,7 @@ Returns the following table (Will differ based on version)
 
 
 ## are_palettes_restricted
-`charSelect.are_palettes_restricted` - v1.14.3 - A function that checks if palettes are restricted
+`charSelect.are_palettes_restricted` - v1.15 - A function that checks if palettes are restricted
 
 
 **Returns**: boolean
@@ -622,7 +622,7 @@ Returns the following table (Will differ based on version)
 
 
 ## are_movesets_restricted
-`charSelect.are_movesets_restricted` - v1.14.3 - A function that checks if movesets are restricted
+`charSelect.are_movesets_restricted` - v1.15 - A function that checks if movesets are restricted
 
 
 **Returns**: boolean
@@ -749,7 +749,7 @@ This function does *NOT* change what NPCs will refer to your character as, this 
 
 
 ## hook_on_character_change
-`charSelect.hook_on_character_change` - v1.14.2 - A function that runs the inputted function when the character is changed
+`charSelect.hook_on_character_change` - v1.15 - A function that runs the inputted function when the character is changed
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -783,5 +783,16 @@ Function gives `currChar` and `prevChar` as function inputs
 | ----- | ----- | ----- |
 | charNum | integer |  | 
 
+
+
+## character_is_vanilla
+`charSelect.character_is_vanilla` - v1.15.1 - A function that returns if the character number is of a character that is included with CoopDX
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| charNum | integer |  | 
+
+**Notes**:
+Function was made in preperation for v1.16, in which the Base Cast are individual characters rather than Costumes of each other.
 
 
