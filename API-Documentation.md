@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template/archive/refs/heads/main.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/20/2025 - 03:34:12 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/20/2025 - 05:38:55 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -317,7 +317,7 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer? | The number/table position of the Character you want the local player to become | 
+| charNum | integer | The number/table position of the Character you want the local player to become | 
 | charAlt | integer? | The number/table position of a costume in the corresponding character's costume table to switch to. If nil will use the 1st costume | 
 
 
@@ -791,7 +791,7 @@ Function gives `currChar` and `prevChar` as function inputs
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer | The character number you want to check, Default is the local character | 
+| charNum | integer? | The character number you want to check, Default is the local character | 
 
 **Notes**:
 Function was made in preperation for v1.16, in which the Base Cast are individual characters rather than Costumes of each other.
