@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template/archive/refs/heads/main.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/21/2025 - 10:27:07 AM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `07/21/2025 - 07:05:11 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -795,5 +795,13 @@ Function gives `currChar` and `prevChar` as function inputs
 
 **Notes**:
 Function was made in preperation for v1.16, in which the Base Cast are individual characters rather than Costumes of each other.
+
+
+## character_add_menu_instrumental
+`charSelect.character_add_menu_instrumental` - v? - A function that adds an instrument track to a specific character
+
+
+**Notes**:
+Original Song is **82 BPM**
 
 
