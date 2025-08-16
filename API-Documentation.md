@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template/archive/refs/heads/main.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `08/11/2025 - 01:51:08 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `08/15/2025 - 11:30:52 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -460,6 +460,25 @@ This assumes multiple characters will not have the same model, Meters can only b
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | localIndex | integer |  | 
+| health | integer |  | 
+| x | integer |  | 
+| y | integer |  | 
+| scaleX | integer |  | 
+| scaleY | integer |  | 
+
+
+
+## character_render_health_meter_interpolated
+`charSelect.character_render_health_meter_interpolated` - v1.16 - A function that renders a persons health meter texture table, with interpolation
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| localIndex | integer |  | 
+| health | integer |  | 
+| prevX | integer |  | 
+| prevY | integer |  | 
+| prevScaleX | integer |  | 
+| prevScaleY | integer |  | 
 | x | integer |  | 
 | y | integer |  | 
 | scaleX | integer |  | 
