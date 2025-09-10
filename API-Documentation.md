@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template/archive/refs/heads/main.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `08/15/2025 - 11:30:52 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `09/09/2025 - 06:16:34 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -843,5 +843,16 @@ Original Song is `.ogg` File Format, `Mono` Channel, `G# Major Key`, `82` BPM, `
 | ----- | ----- | ----- |
 | charNum | integer |  | 
 
+
+
+## hook_on_save_data_reset
+`charSelect.hook_on_save_data_reset` - v1.16 - A function that runs when Character Select Resets it's save data
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| func | function |  | 
+
+**Notes**:
+Function gives `currChar` and `prevChar` as function inputs
 
 
