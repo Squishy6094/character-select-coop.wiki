@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template/archive/refs/heads/main.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `09/17/2025 - 03:55:40 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `09/17/2025 - 04:04:08 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -224,6 +224,31 @@ local COURSE_CHAR = {
 | modelInfo | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
 | starModel | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
 | starIcon | TextureInfo? | Texture Information Received from get_texture_info() | 
+
+
+
+## character_add_peach_custom
+`charSelect.character_add_peach_custom` - v1.16 - A function that adds a peach model to a character for the opening letter and ending cutscene.Can also change peach's letter for the character
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| modelInfo | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
+| peachmodelstart | ModelExtendedId? | Model Information Received from smlua_model_util_get_id()	the model used for peach in the opening if left blank will use default peach model | 
+| peachmodelend | ModelExtendedId? | Model Information Received from smlua_model_util_get_id()	the model used for peach in the ending if left blank will use default peach model | 
+| peachletterleft | TextureInfo? | left side of the texture to replace peach's letter texture in the intro | 
+| peachletterright | TextureInfo? | right side of the texture to replace peach's letter texture in the intro | 
+| peachlettersig | TextureInfo? |  texture to replace peach's letter texture in the intro | 
+
+
+
+## character_add_ending_toad_model
+`charSelect.character_add_ending_toad_model` - v1.16 - A function that adds a peach model to a character for the opening letter and ending cutscene
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| modelInfo | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
+| toad_one | ModelExtendedId | Model Information Received from smlua_model_util_get_id()	the model used for one of the toads in the ending if left blank said toad will use the default npc toad model | 
+| toad_two | ModelExtendedId? | Model Information Received from smlua_model_util_get_id()	the model used for one of the toads in the ending if left blank said toad will use the default npc toad model | 
 
 
 
