@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template/archive/refs/heads/main.zip) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `09/13/2025 - 10:02:02 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `09/17/2025 - 03:55:40 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -607,13 +607,13 @@ Returns the following table (Will differ based on version)
 
 
 ## credit_add
-`charSelect.credit_add` - v1.10 - A function that adds a line of credit to the CS Options' Credit section
+`charSelect.credit_add` - v1.10 - A function that adds credits to the CS Options' Credits section
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | modName | string | The Name of your Character Select Mod | 
-| creditTo | string | The person you want to Credit | 
-| creditFor | string | What the Person helped with | 
+| creditee | string | The person you want to Credit | 
+| credit | string | What the Person helped with | 
 
 
 
