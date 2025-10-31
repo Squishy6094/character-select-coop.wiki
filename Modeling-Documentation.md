@@ -4,6 +4,19 @@ Dependencies:
 - [Blender 3.6 LTS](https://www.blender.org/download/releases/3-6)
 - [Fast64 Gart](https://github.com/ManIsCat2/Fast64-Gart)
 
+# SM64 Shading
+While we haven't got 100% accurate vertex normals for Mario, this is the best we can do. To start, make sure your model is uncrumpled (t-posed) and find the soles of your feet. Multiply the bottom faces on the X axis by 0. Note: Depending on which rotation Mario's mesh is at, it may be the Z or Y axis instead. We do this to the feet so shading looks accurate during metal, showing only solid color. Remember recrumpling your feet will **not** mess this up, do not fret about that. Here's what it would look like if done correctly:
+
+![sole_flatten_multiply](https://github.com/user-attachments/assets/e461b2b2-60fa-4d35-ba93-68e95ec4544f)
+
+Next, mark the edges of your area sharp, like this:
+
+<img width="441" height="262" alt="shoes_flat" src="https://github.com/user-attachments/assets/4dc5a8fa-d036-4beb-83ec-79af3b32f50a" />
+
+Do not mark sharp the edges inside, only the surrounding ones. Each edge being marked sharp with give each face its own shading. After this, click your mesh and go into the green triangle area where you find vertex groups then scroll down. There should be a option titled 'Geometry Data', open it and if it says 'Clear Custom Split Normals Data' then clear it. Lastly, make sure your model has shade auto smooth at 180 degree angle. While we haven't got 100% accurate vertex normals for Mario, this is as close as we can get. Some other edges on his hands and legs are marked sharp in the template as well, so look at those. 
+
+
+
 # The Corrective Scale
 In coop, you may notice that taller characters have issues with their positions and legs in some animations. Keeb's Waluigi in excoop used offsets in code to fix this, but there are different methods now. One of these is called the corrective scale. Waluigi and Toad's normal models in coopdx use this. Here's an example of what waluigi would look like with and without it.
 
@@ -37,3 +50,24 @@ and then save the file. Next, go into the geo.inc.c and scroll to the very botto
 <img width="592" height="127" alt="mirror_add_material" src="https://github.com/user-attachments/assets/4a16567a-b49e-4b67-897d-8862a5c32fc8" />
 
 Note it won't always be under the name waluigi, it just so happens I exported under that name. just make sure to add a line that says `TRANSPARENT_DECAL` with the other commands.
+
+# Primitive and Environment Recoloring
+With a recent update of Fast64 Gart and coopdx 1.4, materials can recolor using primitive and environment color. This lets you use shade and ambient for their own recolor slot, or none at all. A use for this would be using primitive and environment for the skin light and ambient, making shade color non-recolorable, and ambient be darker, like how Mario looked before release. Here are two basic combiners for using these types of materials:
+
+| Solid | Textured |
+|---|---|
+| <img width="431" height="207" alt="primitive_environment_recolor_solid" src="https://github.com/user-attachments/assets/69501d3e-538e-4309-974a-778b9088ede4" /> | <img width="467" height="257" alt="primitive_environment_recolor_texture" src="https://github.com/user-attachments/assets/1390bd3d-3533-45e2-af68-f7da4a68f6ff" /> |
+
+The textured material is two cycle. Go into the 'Upper' part of your F3D material and enable 2 cycle at the bottom. There many other uses for primitive and environment recoloring, like having a shaded emblem, shaded decals, or only having part of a texture be recolorable. Just try messing with it! Lastly, just make sure when you export to have environment map unchecked, (even if you are using it, but keep its settings) because it affects the vanish cap transparency.
+
+# Common Issues
+Yes, rigging for the first time can be troublesome. Here are some frequent questions that get asked:
+
+1. My arm and leg rotations are messed up in certain animations!
+This is caused by rotating either the Arm Color or Leg Color bones when crumpling/uncrumpling. The color bones are a child of the main bones, and many people accidentally select them. To fix this, first rotate the main (not color) limb bones 180 degrees. Next, rotate the color bones 180 degrees. Then go into edit mode, select the main and color limb bones, and press Alt-R. Now, roll should be cleared and both color and main versions of those limbs should be facing up.
+
+2. "A vertex was found that was significantly weighted to multiple groups"
+This occurs because you've weighted vertices to multiple groups. This typically happens when you are in face select mode when weighting your model, because it hides faces and not vertices. It should say the groups in the error message, so use those to find the issue.
+
+3. "Verts attached to one bone can not be attached to any of its ancestor or sibling bones"
+This occurs when a mesh is skinned and a verticie connects to another verticie of a bone that is not its immeditent parent bone. For example, a leg vertex can not connect to a torso vertex
