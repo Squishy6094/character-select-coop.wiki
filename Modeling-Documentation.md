@@ -81,4 +81,4 @@ Lower the alpha to the desired value. If you put Mario's Mesh in Metal Mario, du
 
 <img width="301" height="340" alt="metal_transparent_mario" src="https://github.com/user-attachments/assets/b660a252-8e1f-4419-b864-4a95164a2eba" />
 
-I recommend using an Opaque Decal draw layer with a Transparent Decal set render mode in the lower, and then manually fixing reverts. Remember, this will have the metal render in the layer it should. Note this won't work when your mesh doesn't wrap around itself, so you'd have to use a draw layer like Transparent Intersecting, which renders infront of trees and water.
+I recommend using an Opaque Decal draw layer with a Transparent Decal set render mode in the lower, and then manually fixing reverts. Remember, this will have the metal render in the layer it should, not causing issues with the waterfall's white material override. Note: this won't work when your mesh doesn't wrap around itself, (a copy of it in the same position) so you'd have to use a draw layer like Transparent Intersecting, which renders infront of trees and water.
