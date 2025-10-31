@@ -5,7 +5,7 @@ Dependencies:
 - [Fast64 Gart](https://github.com/ManIsCat2/Fast64-Gart)
 
 # SM64 Shading
-While we haven't got 100% accurate vertex normals for Mario, this is the best we can do. To start, make sure your model is uncrumpled (t-posed) and find the soles of your feet. Multiply the bottom faces on the X axis by 0. Note: Depending on which rotation Mario's mesh is at, it may be the Z or Y axis instead. We do this to the feet so shading looks accurate during metal, showing only solid color. Remember recrumpling your feet will **not** mess this up, do not fret about that. Here's what it would look like if done correctly:
+While we haven't got 100% accurate vertex normals for Mario, we have gotten very close. To start, make sure your model is uncrumpled (t-posed) and find the soles of your feet. Multiply the bottom faces on the X axis by 0. Note: Depending on which rotation Mario's mesh is at, it may be the Z or Y axis instead. We do this to the feet so shading looks accurate during metal, showing only solid color. Remember recrumpling your feet will **not** mess this up, do not fret about that. Here's what it would look like if done correctly:
 
 ![sole_flatten_multiply](https://github.com/user-attachments/assets/e461b2b2-60fa-4d35-ba93-68e95ec4544f)
 
@@ -71,3 +71,14 @@ This occurs because you've weighted vertices to multiple groups. This typically 
 
 3. "Verts attached to one bone can not be attached to any of its ancestor or sibling bones"
 This occurs when a mesh is skinned and a verticie connects to another verticie of a bone that is not its immeditent parent bone. For example, a leg vertex can not connect to a torso vertex
+
+# Transparent Materials
+The Fast64 Shaded Texture preset is broken and doesn't work ingame to my knowledge, and there are better ways to do them anyway. In this case, you don't have to actually make the png itself have transparency, and can do it **in** the material. To start, change your draw layer to transparent, transparent decal, or transparent intersecting. After this, enable environment color. It is included in every material already, so just check the box. When you change environment color, there is a alpha section at the bottom.
+
+<img width="238" height="382" alt="environment_color_alpha" src="https://github.com/user-attachments/assets/4e90b7cb-4572-4ec6-8279-e824b45c4895" />
+
+Lower the alpha to the desired value. If you put Mario's Mesh in Metal Mario, duplicated it and assigned it to metal material, doing this method could have an outcome like this:
+
+<img width="301" height="340" alt="metal_transparent_mario" src="https://github.com/user-attachments/assets/b660a252-8e1f-4419-b864-4a95164a2eba" />
+
+I recommend using an Opaque Decal draw layer with a Transparent Decal set render mode in the lower, and then manually fixing reverts. Remember, this will have the metal render in the layer it should. Note this won't work when your mesh doesn't wrap around itself, so you'd have to use a draw layer like Transparent Intersecting, which renders infront of trees and water.
