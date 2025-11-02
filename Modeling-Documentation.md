@@ -22,7 +22,7 @@ In coop, you may notice that taller characters have issues with their positions 
 
 | With Corrective Scale | Without Corrective Scale |
 |---|---|
-| ![withcorrective](https://github.com/user-attachments/assets/7116738a-18b4-45ac-aa82-53fc300a7d87) | ![withoutcorrective](https://github.com/user-attachments/assets/4dbd724a-c79e-4e28-9f72-1ab940104735) |
+| ![with_corrective_scale](https://github.com/user-attachments/assets/0f0fa71e-ace2-4daf-8b84-0a22a00f236f) | ![without_corrective_scale](https://github.com/user-attachments/assets/d8602627-6bfb-4c7f-8955-7acce94092c0) |
 
 
 First, select the measuring tool (blue in image) on the left of your screen.
