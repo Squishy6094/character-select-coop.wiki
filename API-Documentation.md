@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `10/20/2025 - 10:42:23 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `11/25/2025 - 01:03:52 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -235,14 +235,25 @@ local COURSE_CHAR = {
 ```
 
 
+## character_add_model_replacement
+`charSelect.character_add_model_replacement` - v? - No description provided.
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| charNum | ModelExtendedId/integer | Player Model ID | 
+| bhvId | BehaviorId/integer | Behavior ID of the type of objects you want to replace | 
+| replaceModel | ModelExtendedId/integer? | Model ID | 
+
+
+
 ## character_add_celebration_star
 `charSelect.character_add_celebration_star` - v1.7 - A function that adds a celebration star model to a character
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| modelInfo | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
-| starModel | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
-| starIcon | TextureInfo? | Texture Information Received from get_texture_info() | 
+| modelInfo | ModelExtendedId/integer | Player Model ID | 
+| starModel | ModelExtendedId/integer | Custom Star Model ID | 
+| starIcon | TextureInfo? | Custom Star Texture | 
 
 
 
@@ -266,8 +277,7 @@ local COURSE_CHAR = {
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | modelInfo | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
-| toad_one | ModelExtendedId | Model Information Received from smlua_model_util_get_id()	the model used for one of the toads in the ending if left blank said toad will use the default npc toad model | 
-| toad_two | ModelExtendedId? | Model Information Received from smlua_model_util_get_id()	the model used for one of the toads in the ending if left blank said toad will use the default npc toad model | 
+| toadModel | ModelExtendedId | Model Information Received from smlua_model_util_get_id()	the model used for one of the toads in the ending if left blank said toad will use the default npc toad model | 
 
 
 
@@ -393,6 +403,19 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | name | string |  | 
+
+**Returns**: integer?
+
+
+
+## character_get_number_from_model
+`charSelect.character_get_number_from_model` - v1.16 - A function that searches for a character's table posision based on model
+
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| model | integer/ModelExtendedId |  | 
+
+**Returns**: integer?
 
 
 
@@ -568,7 +591,7 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 # Menu Functions
 ## header_set_texture
-`charSelect.header_set_texture` - v1.7 - A function that sets the big "Character Select" texture in the Character Select Menu
+`charSelect.header_set_texture` - v1.7 - (Deprecated) A function that sets the big "Character Select" texture in the Character Select Menu
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
@@ -880,6 +903,10 @@ Function was made in preperation for v1.16, in which the Base Cast are individua
 ## character_add_menu_instrumental
 `charSelect.character_add_menu_instrumental` - v1.16 - A function that adds an instrument track to a specific character
 
+| Variable | Input Types | Description/Examples |
+| ----- | ----- | ----- |
+| charNum | integer? | The character number you want to add instruments for | 
+| loadedAudio | ModAudio? | The loaded instrumental audio file | 
 
 **Notes**:
 Original Song is `.ogg` File Format, `Mono` Channel, `G# Major Key`, `82` BPM, `93.659` Seconds Long, and is set to a sample rate of `22050`. If these requirements are not met then the song will not properly play, or incorrectly fit with the base theme.
