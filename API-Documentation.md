@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `11/27/2025 - 07:01:28 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `11/28/2025 - 03:10:56 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -183,7 +183,7 @@ local CAPTABLE_CHAR = {
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to add a meter to | 
 | charAlt | integer | The number/table position of the Costume you want to add a meter to | 
-| healthTexture | table? | A Table with your Character's Health Textures (Table Shown in [`character_add_health_meter()`](#character_add_health_meter)) | 
+| healthMeter | table/function? | A Table with your Character's Health Textures (Table Shown in [`character_add_health_meter()`](#character_add_health_meter)) or Rendering Function | 
 
 
 
@@ -193,7 +193,7 @@ local CAPTABLE_CHAR = {
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | charNum | integer | The number/table position of the Character you want to add a meter to | 
-| healthTexture | table? | A Table with your Character's Health Textures (Table Shown Below) | 
+| healthMeter | table? | A Table with your Character's Health Textures (Table Shown Below) or Rendering Function | 
 
 **Notes**:
 ```lua
