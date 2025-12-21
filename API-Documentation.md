@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `12/19/2025 - 01:39:47 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `12/20/2025 - 10:36:28 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -260,7 +260,7 @@ local COURSE_CHAR = {
 | ----- | ----- | ----- |
 | charNum | ModelExtendedId/integer | Player Model ID | 
 | bhvId | BehaviorId/integer | Behavior ID of the type of objects you want to replace | 
-| replaceModel | ModelExtendedId/integer? | Model ID | 
+| replaceModel | ModelExtendedId/integer/function? | Model ID | 
 
 
 
@@ -290,12 +290,13 @@ local COURSE_CHAR = {
 
 
 ## character_add_ending_toad_model
-`charSelect.character_add_ending_toad_model` - v1.16 - A function that adds a peach model to a character for the opening letter and ending cutscene
+`charSelect.character_add_ending_toad_model` - v1.16 - A function that sets the toad models during the ending cutscene
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | modelInfo | ModelExtendedId/integer | Model Information Received from smlua_model_util_get_id() | 
-| toadModel | ModelExtendedId | Model Information Received from smlua_model_util_get_id()	the model used for one of the toads in the ending if left blank said toad will use the default npc toad model | 
+| toadModelRight | ModelExtendedId | Model Information Received from smlua_model_util_get_id(), the model used for the right toad in the ending if left blank said toad will use the default npc toad model | 
+| toadModelLeft | ModelExtendedId | Model Information Received from smlua_model_util_get_id(), the model used for the left toad in the ending if left blank said toad will use the default npc toad model | 
 
 
 
