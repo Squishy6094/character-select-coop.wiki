@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `12/20/2025 - 10:36:28 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `12/21/2025 - 10:12:20 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -199,18 +199,18 @@ local CAPTABLE_CHAR = {
 ```lua
 local HEALTH_METER_CHAR = {
     label = {
-        left = get_texture_info("hp-back-left"),
-        right = get_texture_info("hp-back-right"),
+        left = get_texture_info("char_hp_pie_left"),
+        right = get_texture_info("char_hp_pie_right"),
     },
     pie = {
-        [1] = get_texture_info("hp-pie-1"),
-        [2] = get_texture_info("hp-pie-2"),
-        [3] = get_texture_info("hp-pie-3"),
-        [4] = get_texture_info("hp-pie-4"),
-        [5] = get_texture_info("hp-pie-5"),
-        [6] = get_texture_info("hp-pie-6"),
-        [7] = get_texture_info("hp-pie-7"),
-        [8] = get_texture_info("hp-pie-8"),
+        [1] = get_texture_info("char_hp_pie_1"),
+        [2] = get_texture_info("char_hp_pie_2"),
+        [3] = get_texture_info("char_hp_pie_3"),
+        [4] = get_texture_info("char_hp_pie_4"),
+        [5] = get_texture_info("char_hp_pie_5"),
+        [6] = get_texture_info("char_hp_pie_6"),
+        [7] = get_texture_info("char_hp_pie_7"),
+        [8] = get_texture_info("char_hp_pie_8"),
     }
 }
 ---@note
@@ -247,8 +247,8 @@ end
 **Notes**:
 ```lua
 local COURSE_CHAR = {
-    top = get_texture_info("char-course-top"),
-    bottom = get_texture_info("char-course-bottom"),
+    top = get_texture_info("char_course_top"),
+    bottom = get_texture_info("char_course_bottom"),
 }
 ```
 
