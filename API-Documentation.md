@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `12/22/2025 - 01:51:03 PM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `12/28/2025 - 12:57:11 AM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -579,13 +579,14 @@ This assumes multiple characters will not have the same model, Meters can only b
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
-| charNum | integer? | The number of the Character you want to set the category for | 
-| category | string | The Category Name (Will create a new category if category does not exist) | 
+| charNum | integer | The number of the Character you want to set the category for | 
+| categoryName | string | The Category Name (Will create a new category if category does not exist) | 
+| forceIcon | boolean | Forces the icon to be used as a category icon | 
 
 
 
 ## character_replace_dialog
-`charSelect.character_replace_dialog` - v1.16 - A function that sets a character under a specific category
+`charSelect.character_replace_dialog` - v1.16 - A function that replaces dialog if you are playing as a specific character
 
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
