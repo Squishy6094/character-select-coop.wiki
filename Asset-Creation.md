@@ -1,7 +1,15 @@
 # Notes/Info
-Add description explaining the entire page and any necessities needed beforehand, be sure to elaborate that these files can be found on the [Character Select Template](https://github.com/Squishy6094/char-select-template)
+This page documents the available **UI asset templates** for creating custom characters in *Super Mario 64* using **CoopDX**.
 
-<sub>Page is Maintained by Mike Selcouth, Support on [Kofi](https://ko-fi.com/mike_selcouth)</sub>
+These templates are intended for creators who want to replace or customize UI elements that normally use **Mario’s face or character imagery**, such as health meters, icons, and menu transitions. No character model or rigging templates are included — these files are **UI-only**.
+
+All templates are created using **Blender** and **Photoshop**, and are provided as **layered files** to make editing as accessible as possible. Some familiarity with these tools is helpful, but each asset will have its own step-by-step guide.
+
+All template files can be found in the  
+[Character Select Template Repository](https://github.com/Squishy6094/char-select-template)
+
+<sub>Page is maintained by Mike Selcouth — Support on [Ko-fi](https://ko-fi.com/mike_selcouth)</sub>
+
 
 # Health Meter
 
