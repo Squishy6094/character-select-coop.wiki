@@ -26,7 +26,7 @@ Alternatives such as **GIMP** can be used, as long as the editor supports layere
 
 ---
 
-### Raster
+**Raster**
 A **raster image** is made of pixels.
 - Examples: PNG, JPG, PSD
 - Used for all final in-game textures
@@ -36,7 +36,7 @@ All exported assets for the game will be raster images.
 
 ---
 
-### Vector
+**Vector**
 A **vector image** is made of shapes and paths instead of pixels.
 - Examples: SVG, AI
 - Can be scaled without losing quality
@@ -46,8 +46,8 @@ Vectors are usually converted to raster images before final export.
 
 ---
 
-### SVG
-**SVG (Scalable Vector Graphics)** files are vector-based.
+**SVG**
+**(Scalable Vector Graphics)** files are vector-based.
 - Used for precise outlines or base shapes
 - Can be imported into Photoshop or Blender
 - Not used directly by the game
@@ -56,7 +56,7 @@ If an SVG is included, it is meant as a starting point or reference.
 
 ---
 
-### Layers
+**Layers**
 Layers allow different parts of an image to be edited separately.
 - Templates include labeled layers and groups
 - Editing on separate layers is strongly recommended
@@ -66,7 +66,7 @@ Keeping layers intact makes fixes and revisions much easier.
 
 ---
 
-### Masks
+**Masks**
 Masks control visibility without deleting pixels.
 - White = visible
 - Black = hidden
@@ -76,7 +76,7 @@ Masks are common in UI templates and should usually be left intact.
 
 ---
 
-### UVs / UV Mapping
+**UVs / UV Mapping**
 **UVs** control how a 2D image is applied to a 3D mesh.
 - Relevant for Blender-based templates
 - You may need to create a simple mesh and project UVs onto an image
@@ -87,7 +87,7 @@ You do not need advanced UV knowledge for these tutorials.
 
 ---
 
-### Mesh
+**Mesh**
 A **mesh** is the 3D shape an image is applied to.
 - Made of vertices, edges, and faces
 - Used in Blender to preview UI assets correctly
@@ -97,7 +97,7 @@ Meshes used here are for setup and rendering, not gameplay models.
 
 ---
 
-### Materials
+**Materials**
 A **material** tells Blender how a texture is displayed on a mesh.
 - Connects an image to the mesh
 - Already mostly set up in provided files
@@ -107,7 +107,7 @@ You will mainly be swapping images, not building materials from scratch.
 
 ---
 
-### Canvas Size
+**Canvas Size**
 The **canvas size** is the resolution of the image.
 - Templates use exact sizes required by the game
 - Do not resize unless instructed
@@ -115,7 +115,7 @@ The **canvas size** is the resolution of the image.
 
 ---
 
-### Transparency
+**Transparency**
 Transparency allows parts of an image to be invisible.
 - Appears as a checkerboard pattern
 - Requires formats like PNG
@@ -125,7 +125,7 @@ Transparency should always be preserved unless stated otherwise.
 
 ---
 
-### Guides & Safe Areas
+**Guides & Safe Areas**
 Guides show where important content should stay.
 - Not included in final exports
 - Prevent cropping or misalignment
@@ -133,13 +133,11 @@ Guides show where important content should stay.
 
 ---
 
-### Exporting
+**Exporting**
 Exporting creates the final file used by the game.
 - Follow format and settings exactly
 - Do not apply scaling or filters during export
 - Only export what the guide specifies
-
-Incorrect export settings are one of the most common issues.
 
 
 </details>
