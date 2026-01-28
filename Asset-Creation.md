@@ -11,24 +11,24 @@ All template files can be found in the
 
 <sub>Page is maintained by Mike Selcouth — Support on [Ko-fi](https://ko-fi.com/mike_selcouth)</sub>
 
-## Familiar Terms & Concepts
+<details>
+<summary><strong>Familiar Terms & Concepts</strong></summary>
 
 This page uses some common art, 3D, and modding terminology. You do not need to be an expert, but understanding these basics will make the templates and tutorials much easier to follow.
 
 ### Software Used
 The templates and tutorials are created using:
-- **Blender** (3D setup, meshes, cameras, and UV projection)
-- **Adobe Photoshop** (texture editing and final exports)
-- **Adobe Illustrator** (vector-based shapes and guides)
+- **Blender**
+- **Adobe Photoshop**
+- **Adobe Illustrator**
 
-You do **not** need Adobe software specifically. Alternatives such as **GIMP** (for PSD files) and other image editors that support layers can be used.  
-Note that layered files **cannot** be opened in simple editors like MS Paint.
+Alternatives such as **GIMP** can be used, as long as the editor supports layered files. You don't need to use the same software I did except in the case of Blender.
 
 ---
 
 ### Raster
 A **raster image** is made of pixels.
-- Examples: PNG, JPG
+- Examples: PNG, JPG, PSD
 - Used for all final in-game textures
 - Loses quality if scaled up too much
 
@@ -37,7 +37,7 @@ All exported assets for the game will be raster images.
 ---
 
 ### Vector
-A **vector image** is made of points and paths instead of pixels.
+A **vector image** is made of shapes and paths instead of pixels.
 - Examples: SVG, AI
 - Can be scaled without losing quality
 - Often used for clean shapes, icons, or guides
@@ -52,7 +52,7 @@ Vectors are usually converted to raster images before final export.
 - Can be imported into Photoshop or Blender
 - Not used directly by the game
 
-An SVG of Mario's head will be included in most templates, SVG makes it easiest to work with the base shape.
+If an SVG is included, it is meant as a starting point or reference.
 
 ---
 
@@ -60,7 +60,7 @@ An SVG of Mario's head will be included in most templates, SVG makes it easiest 
 Layers allow different parts of an image to be edited separately.
 - Templates include labeled layers and groups
 - Editing on separate layers is strongly recommended
-- Avoid flattening where you can so you can edit things later
+- Avoid flattening unless the guide tells you to
 
 Keeping layers intact makes fixes and revisions much easier.
 
@@ -79,7 +79,7 @@ Masks are common in UI templates and should usually be left intact.
 ### UVs / UV Mapping
 **UVs** control how a 2D image is applied to a 3D mesh.
 - Relevant for Blender-based templates
-- You will need to create a simple mesh and project UVs onto an image
+- You may need to create a simple mesh and project UVs onto an image
 - Only minor UV editing is required
 
 The goal is simply to make sure the texture appears correctly on the mesh.  
@@ -140,6 +140,10 @@ Exporting creates the final file used by the game.
 - Only export what the guide specifies
 
 Incorrect export settings are one of the most common issues.
+
+
+</details>
+
 
 
 # Health Meter
