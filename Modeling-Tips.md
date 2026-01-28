@@ -4,7 +4,7 @@ Dependencies:
 - [Blender 3.6 LTS](https://www.blender.org/download/releases/3-6)
 - [Fast64 Gart](https://github.com/ManIsCat2/Fast64-Gart)
 
-<sub>Maintained by WBmario</sub>
+<sub>Maintained by WBmarioo</sub>
 
 # SM64 Shading
 While we haven't got 100% accurate vertex normals for Mario, we have gotten very close. To start, make sure your model is uncrumpled (t-posed) and find the soles of your feet. Multiply the bottom faces on the X axis by 0. Note: Depending on which rotation Mario's mesh is at, it may be the Z or Y axis instead. We do this to the feet so shading looks accurate during metal, showing only solid color. Remember recrumpling your feet will **not** mess this up, do not fret about that. Here's what it would look like if done correctly:
@@ -121,7 +121,9 @@ Left/Right Shoe
 X: 0, Y: 0, Z: -69.5
 
 Now, it should look like this:
-<img width="547" height="592" alt="mario_t_pose_armature" src="https://github.com/user-attachments/assets/286deb51-cd83-4f25-adad-96917042b726" />
+
+![mario_t_pose_armature.png](https://github.com/Squishy6094/character-select-coop/blob/main/images/wiki/models/mario_t_pose_armature.png)
+
 Now, select only your armature and press Apply as Rest Pose. When rigging back to the original pose, you type the opposite of these rotations (180 -> -180, -20 -> 20), then press Apply as Rest Pose again.
 
 2. Aligning Models
@@ -130,7 +132,6 @@ Position your character's feet so that they match up with Mario's. You may also 
 3. Moving Bones Assigning Vertex Groups
 Mario is controlled by bones. If your character is taller than Mario, move the bones of his armature in **edit** mode to match your model closer. If its too much taller, you may consider the corrective scale method. Bones are assigned to the mesh via vertex groups. You find them in the Data menu, which looks like a green triangle.
 
-<img width="34" height="249" alt="image" src="https://github.com/user-attachments/assets/9140aa4f-98bb-4e47-aa3d-99d40d0cc707" />
-
+![vertex_data_tab.png](https://github.com/Squishy6094/character-select-coop/blob/main/images/wiki/models/vertex_data_tab.png)
 
 You can delete Mario's limbs as you rig, while assigning the closest vertex group to each body part of your model. When done, go back to the last sentence of step one.
