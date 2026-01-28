@@ -11,6 +11,10 @@ All template files can be found in the
 
 <sub>Page is maintained by Mike Selcouth — Support on [Ko-fi](https://ko-fi.com/mike_selcouth)</sub>
 
+By the end of it all, you should have a set of UI assets that look like this, but for your own custom characters! 
+
+<img width="1209" height="735" alt="image" src="https://github.com/user-attachments/assets/5fb93e75-8840-4197-b06b-6a25a3000f9e" />
+
 <details>
 <summary><strong>Familiar Terms & Concepts</strong></summary>
 
@@ -186,7 +190,7 @@ If you are unsure about proportions or style:
 
 Also, be open to feedback! People in servers and other places will definitely help if you are trying to match a specific look.
 
-#Creating the mesh for the Health Meter and Course Icon
+##Creating the mesh for the Health Meter and Course Icon
 
 Once the SVG is done, you can import it into Blender. Once you complete this step, you can append the mesh you made to reuse it and save work. 
 
@@ -242,7 +246,9 @@ After that, you can hold ALT and left click the inner edge, and press F to fill.
 
 # Health Meter
 
-The in-game "Power" Meter displayed during gameplay.
+<img width="64" height="64" alt="8" src="https://github.com/user-attachments/assets/e7fb356a-0b63-4272-9cf3-6b3f164b00f6" />
+
+The in-game "Power" Meter displayed during gameplay. 
 
 This template is designed to replace Mario’s health meter with a character-specific version while preserving readability and compatibility with CoopDX.
 
@@ -253,6 +259,8 @@ Step-by-step instructions are provided below.
 ---
 
 # Course Icon
+
+<img width="64" height="64" alt="Cs default" src="https://github.com/user-attachments/assets/d4e784f1-b794-4475-9724-0f3bffee9f38" />
 
 The character icon shown during course and mission selection.
 
@@ -278,6 +286,8 @@ Step-by-step instructions are provided below.
 
 # Character Screen Transition
 
+<img width="64" height="64" alt="mario" src="https://github.com/user-attachments/assets/12fcab65-e7a1-491d-a50d-1edc7e158f99" />
+
 The transition screen shown when collecting a power star, or other related screens.
 
 
@@ -289,6 +299,8 @@ Step-by-step instructions are provided below.
 ---
 
 # Life Counter
+
+<img width="48" height="16" alt="life counter full example" src="https://github.com/user-attachments/assets/a9e662ec-2a91-428f-9fbf-066c64c466a4" />
 
 The character icon shown next to the player’s remaining lives.
 
