@@ -4,6 +4,8 @@ Dependencies:
 - [Blender 3.6 LTS](https://www.blender.org/download/releases/3-6)
 - [Fast64 Gart](https://github.com/ManIsCat2/Fast64-Gart)
 
+<sub>Maintained by WBmario</sub>
+
 # SM64 Shading
 While we haven't got 100% accurate vertex normals for Mario, we have gotten very close. To start, make sure your model is uncrumpled (t-posed) and find the soles of your feet. Multiply the bottom faces on the X axis by 0. Note: Depending on which rotation Mario's mesh is at, it may be the Z or Y axis instead. We do this to the feet so shading looks accurate during metal, showing only solid color. Remember recrumpling your feet will **not** mess this up, do not fret about that. Here's what it would look like if done correctly:
 
