@@ -4,11 +4,13 @@ This page documents the available **UI asset templates** for creating custom cha
 
 These templates are intended for creators who want to replace UI elements that normally use **Mario’s face or character imagery** (e.g., health meters, icons, and menu transitions).
 
-> **Note:** No character model or rigging templates are included here. These are strictly for 2D/UI assets.
+The blend files were created using **Blender v4.5.6**, so I cannot guarantee they will open in older versions. Newer versions of Blender should be fine.
+
+> No character model or rigging templates are included here. These are strictly for 2D/UI assets.
 
 All templates are created using **Blender** and **Photoshop** and are provided as **layered files** to make editing as accessible as possible.
 
-### [Download the Template Repository](https://github.com/Squishy6094/char-select-template)
+### Template files can be found here: [Download the Template Repository](https://github.com/Squishy6094/char-select-template)
 
 <sub>Page maintained by Mike Selcouth — Support on [Ko-fi](https://ko-fi.com/mike_selcouth)</sub>
 
@@ -256,5 +258,9 @@ To match the N64 render style:
 * Avoid complex PBR shaders; keep it looking "plastic" or "toy-like".
 
 <img src="https://github.com/user-attachments/assets/0e53ee61-1b26-4761-a5bb-e56a5fc3e6b2" width="200" alt="Material Settings" />
+
+# Last Step for UI: Getting the images in the game!
+
+> I will fill this in later once I know how it works. Ideally, there will be a folder with all the UI set up, and all that needs to be done is replacing the files with the custom made ones.
 
 ---
