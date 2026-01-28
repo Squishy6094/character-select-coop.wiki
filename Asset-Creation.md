@@ -16,7 +16,7 @@ All template files can be found in the
 
 This page uses some common art, 3D, and modding terminology. You do not need to be an expert, but understanding these basics will make the templates and tutorials much easier to follow.
 
-### Software Used
+**Software Used**
 The templates and tutorials are created using:
 - **Blender**
 - **Adobe Photoshop**
