@@ -73,7 +73,7 @@ With a recent update of Fast64 Gart and coopdx 1.4, materials can recolor using 
 |---|---|
 | ![combiner-solid](https://github.com/Squishy6094/character-select-coop/blob/main/images/wiki/models/combiner-solid.png) | ![combiner-textured](https://github.com/Squishy6094/character-select-coop/blob/main/images/wiki/models/combiner-textured.png) |
 
-The textured material is two cycle. Go into the 'Upper' part of your F3D material and enable 2 cycle at the bottom. There many other uses for primitive and environment recoloring, like having a shaded emblem, shaded decals, or only having part of a texture be recolorable. Just try messing with it! Lastly, just make sure when you export to have environment map unchecked, (even if you are using it, but keep its settings) because it affects the vanish cap transparency.
+The textured material is two cycle. Go into the 'Upper' part of your F3D material and enable 2 cycle at the bottom. There many other uses for primitive and environment recoloring, like having a shaded emblem, shaded decals, or only having part of a texture be recolorable. Just try messing with it! Lastly, just make sure to enable **Don't set Environment Color alpha** to fix transparency visual issues.
 
 # Transparent Materials
 The Fast64 Shaded Texture preset is broken and doesn't work ingame to my knowledge, and there are better ways to do them anyway. In this case, you don't have to actually make the png itself have transparency, and can do it **in** the material. To start, change your draw layer to transparent, transparent decal, or transparent intersecting. After this, enable environment color. It is included in every material already, so just check the box. When you change environment color, there is a alpha section at the bottom.
@@ -87,7 +87,7 @@ Lower the alpha to the desired value. If you put Mario's Mesh in Metal Mario, du
 I recommend using an Opaque Decal draw layer with a Transparent Decal set render mode in the lower, and then manually fixing reverts. Remember, this will have the metal render in the layer it should, not causing issues with the waterfall's white material override. Note: this won't work when your mesh doesn't wrap around itself, (a copy of it in the same position) so you'd have to use a draw layer like Transparent Intersecting, which renders infront of trees and water.
 
 # Common Issues
-Yes, rigging for the first time can be troublesome. Here are some frequent questions that get asked:
+Yes, rigging for the first time can be troublesome. Here are some frequent issues that get brought up:
 
 1. My arm and leg rotations are messed up in certain animations!
 This is caused by rotating either the Arm Color or Leg Color bones when crumpling/uncrumpling. The color bones are a child of the main bones, and many people accidentally select them. To fix this, first rotate the main (not color) limb bones 180 degrees. Next, rotate the color bones 180 degrees. Then go into edit mode, select the main and color limb bones, and press Alt-R. Now, roll should be cleared and both color and main versions of those limbs should be facing up.
@@ -96,4 +96,41 @@ This is caused by rotating either the Arm Color or Leg Color bones when crumplin
 This occurs because you've weighted vertices to multiple groups. This typically happens when you are in face select mode when weighting your model, because it hides faces and not vertices. It should say the groups in the error message, so use those to find the issue.
 
 3. "Verts attached to one bone can not be attached to any of its ancestor or sibling bones"
-This occurs when a mesh is skinned and a verticie connects to another verticie of a bone that is not its immeditent parent bone. For example, a leg vertex can not connect to a torso vertex
+This occurs when a mesh is skinned and a vertex connects to another vertex of a bone that is not its immeditent parent bone. For example, a shoe vertex can not connect to a torso vertex (having a edge or face connecting the two groups)
+
+4. My arms/legs are swapped!
+You assigned the left/right limbs to the other side. Select your group, unassign it from that group, and assign it to the mirrored side.
+
+# Rigging Tutorial:
+1. T-Posing
+Rigging can be way easier if you manually t-pose Mario. Make sure to select bones by names listed below (Select Left Arm, not Left Arm Color). Here are the rotations for each bone:
+
+Left Arm
+X: 0, Y: -90, Z: 180
+
+Right Arm
+X: 0, Y: 90, Z: 180
+
+Left/Right Hand
+X: 0, Y: 0, Z: -20
+
+Left/Right Thigh
+X: 0, Y: 0, Z: 180
+
+Left/Right Shoe
+X: 0, Y: 0, Z: -69.5
+
+Now, it should look like this:
+<img width="547" height="592" alt="mario_t_pose_armature" src="https://github.com/user-attachments/assets/286deb51-cd83-4f25-adad-96917042b726" />
+Now, select only your armature and press Apply as Rest Pose. When rigging back to the original pose, you type the opposite of these rotations (180 -> -180, -20 -> 20), then press Apply as Rest Pose again.
+
+2. Aligning Models
+Position your character's feet so that they match up with Mario's. You may also need to rescale your character.
+
+3. Moving Bones Assigning Vertex Groups
+Mario is controlled by bones. If your character is taller than Mario, move the bones of his armature in **edit** mode to match your model closer. If its too much taller, you may consider the corrective scale method. Bones are assigned to the mesh via vertex groups. You find them in the Data menu, which looks like a green triangle.
+
+<img width="34" height="249" alt="image" src="https://github.com/user-attachments/assets/9140aa4f-98bb-4e47-aa3d-99d40d0cc707" />
+
+
+You can delete Mario's limbs as you rig, while assigning the closest vertex group to each body part of your model. When done, go back to the last sentence of step one.
