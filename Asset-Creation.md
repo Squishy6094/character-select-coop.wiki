@@ -1,4 +1,4 @@
-# Notes/Info
+[text](url)# Notes/Info
 This page documents the available **UI asset templates** for creating custom characters in *Super Mario 64* using **CoopDX**.
 
 These templates are intended for creators who want to replace or customize UI elements that normally use **Mario’s face or character imagery**, such as health meters, icons, and menu transitions. No character model or rigging templates are included.
@@ -143,6 +143,102 @@ Exporting creates the final file used by the game.
 </details>
 
 
+## Shared First Step: Create a Character Silhouette
+
+Before starting any individual template, you should create a black silhouette of your character’s head.
+
+The preferred method is using an **SVG**.
+If you are unfamiliar with SVGs, a Mario example is provided so you can study or practice with it.
+
+### Recommended Method (SVG)
+
+1. Create your silhouette in a vector editor (Illustrator or Inkscape).
+2. Fill the shape completely black.
+3. Add an outline around the silhouette.
+4. Export the file as an SVG.
+
+<img width="940" height="798" alt="image" src="https://github.com/user-attachments/assets/ef1f4cb5-be85-4704-b79e-b4f2917fe1dd" />
+
+
+The outline is extremely important.
+Without it, scaling the shape in Blender or creating inner bevels will result in uneven geometry.
+
+<img width="1254" height="677" alt="image" src="https://github.com/user-attachments/assets/47a9b494-c38b-4265-814b-199f4aaa9ece" />
+
+The left mesh showcases what will happen if you try to scale from a single curve. The right side mesh shows how its done "properly".
+
+### Alternative Method (No SVG)
+
+If you cannot create an SVG:
+- Draw the silhouette manually
+- Import it into Blender
+- Trace it using Blender’s mesh tools
+
+If you create:
+- One clean SVG silhouette
+- One acceptable head mesh
+
+You can complete **all assets** with minimal extra work.
+
+If you are unsure about proportions or style:
+- Compare against the provided Mario assets
+- Match scale before adjusting anything else
+
+Also, be open to feedback! People in servers and other places will definitely help if you are trying to match a specific look.
+
+#Creating the mesh for the Health Meter and Course Icon
+
+Once the SVG is done, you can import it into Blender. Once you complete this step, you can append the mesh you made to reuse it and save work. 
+
+<img width="611" height="685" alt="image" src="https://github.com/user-attachments/assets/89cd224f-da72-4c6a-8502-d3a1bc199f0a" />
+
+
+<img width="1212" height="762" alt="image" src="https://github.com/user-attachments/assets/8cd1c8e6-08c9-4d84-971e-eadf0aaf5180" />
+
+If you are using the provided Mario SVG, you can follow along exactly. Once imported, select the SVG object and check its properties:
+
+Make sure the SVG has no fill
+The shape should only consist of strokes / outlines
+Lower the SVG resolution. a lower resolution creates cleaner, easier-to-edit geometry. Don't make it look too crunchy though.
+
+At this stage, you should clearly see:
+An inner shape, which defines the flat face
+An outer outline, which will define the bevel
+
+<img width="1302" height="744" alt="image" src="https://github.com/user-attachments/assets/2dacca96-3bfc-4563-a4df-d12587efa501" />
+
+With the SVG selected, right-click and convert it to a mesh.
+
+Enter Edit Mode (TAB) and inspect the geometry.
+You should see two distinct edge loops:
+
+The inner loop (face)
+The outer loop (bevel)
+
+If the shape looks overly dense, undo and reduce the SVG resolution further before converting again. For some parts, you will need to edit the mesh manually. 
+
+<img width="674" height="529" alt="image" src="https://github.com/user-attachments/assets/0b960ee6-159f-42c1-9e02-215bb055c038" />
+
+After you have cleaned up the mesh a little bit, you will start bridging the vertices between the two outlines. For every sharp corner in your shape, select the two vertices that make up the corner and press F to fill, and create an edge. 
+
+<img width="1092" height="871" alt="image" src="https://github.com/user-attachments/assets/42cb9d06-f83c-49d8-be39-847c4b99738a" />
+
+Then, select four of the vertices, and press F to fill again, and you should see a quad. Then, select one of the edges, and keep pressing F to fill in the rest of the shape. 
+
+<img width="803" height="815" alt="image" src="https://github.com/user-attachments/assets/cb054ef5-684a-4d90-b826-9674e7956e3c" />
+
+you can just keep pressing F to fill, you might have to undo and add vertices so the fill stays even. The end result should look something like this: 
+
+<img width="867" height="823" alt="image" src="https://github.com/user-attachments/assets/a9f57b86-f6ca-4b81-a049-e481a5e77276" />
+
+After that, you can hold ALT and left click the inner edge, and press F to fill. This will create a massive N-Gon, but it will become a single face you can pull forward or backward to change the depth of the shape. This one shape is what we will use to finish the Power Meter and Course Icon.
+
+<img width="898" height="840" alt="image" src="https://github.com/user-attachments/assets/99bdcb8e-691f-46d6-a17e-78b5a1858cff" />
+
+
+
+
+
 
 # Health Meter
 
@@ -160,9 +256,20 @@ Step-by-step instructions are provided below.
 
 The character icon shown during course and mission selection.
 
-This template is intended to help create clear, readable icons that represent a character at a glance without overwhelming detail.
+The Course Icon uses the **same silhouette** as the Power Meter.
 
-**Template Notes:**
+If you completed the Power Meter tutorial, most of the work is already done.
+
+
+
+
+Because this asset is small on-screen, clean shapes matter more than surface detail.
+
+<!-- Image suggestion:
+Final Course Icon next to in-game mission select screen
+-->
+
+---
 
 
 Step-by-step instructions are provided below.
