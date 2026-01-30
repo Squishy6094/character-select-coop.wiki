@@ -50,6 +50,16 @@ If you are new to modding or 3D art, check the terms below.
 
 ---
 
+# Useful Links
+
+If you got to this page from somewhere else, here are some links that could be useful to you!
+
+Main Page for COOPDX: https://sm64coopdx.com/
+
+Character Select Modpage: https://mods.sm64coopdx.com/mods/character-select.149/
+
+Actual Character Template: https://github.com/coop-deluxe/character-template
+
 # Phase 1: Create a Character Silhouette
 
 **Required for:** Power Meter, Course Icon, Transition Screen.
