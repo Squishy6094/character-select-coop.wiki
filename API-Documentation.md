@@ -1,7 +1,7 @@
 # Note Before Reading
 We highly recommend messing around with our [Character Select Template](https://github.com/Squishy6094/char-select-template) while first reading this doc to get a handle on everything here. DO NOT modify/add any content within the Character Select mod itself, please use the API and an individual mod when adding characters. If you're confused about anything from outside of Character Select's Documentation, Please refer to [SM64CoopDX's Lua Documentation](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/lua.md).
 
-<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `03/15/2026 - 11:46:41 AM PST`</sub>
+<sub>[Automatic Documentation](https://github.com/Squishy6094/character-select-coop/actions/workflows/autodocs.yml) for character-select-coop written at `03/20/2026 - 01:54:45 PM PST`</sub>
 
 # Character Functions
 ## character_add
@@ -292,8 +292,9 @@ local COURSE_CHAR = {
 | Variable | Input Types | Description/Examples |
 | ----- | ----- | ----- |
 | charNum | integer | Player Model ID | 
-| bhvId | BehaviorId/integer | Behavior ID of the type of objects you want to replace | 
+| bhvId | BehaviorId/ModelExtendedId/integer | Behavior ID of the type of objects you want to replace | 
 | replaceModel | ModelExtendedId/integer/function? | Model ID | 
+| isModel | boolean? | Makes `bhvId` act as a `ModelExtendedId` input, replacing objects based on it's model rather then it's behavior | 
 
 
 
@@ -478,7 +479,7 @@ Strings can also be used rather than RGB tables, ex. `[PANTS] = "0000ff"`
 | ----- | ----- | ----- |
 | model | integer/ModelExtendedId |  | 
 
-**Returns**: integer?
+**Returns**: integer, integer
 
 
 
