@@ -106,25 +106,25 @@ You assigned the left/right limbs to the other side. Select your group, unassign
 Rigging can be way easier if you manually t-pose Mario. Make sure to select bones by names listed below (Select Left Arm, not Left Arm Color). Here are the rotations for each bone:
 
 Left Arm
-X: 0, Y: 180, Z: -90
+X: 0, Y: 180, Z: 90
 
 Right Arm
-X: 0, Y: 180 Z: 90
+X: 0, Y: 180 Z: -90
 
 Left/Right Hand
-X: 0, Y: -20, Z: 0
+X: 0, Y: 20, Z: 0
 
 Left/Right Thigh
 X: 0, Y: 180, Z: 0
 
 Left/Right Shoe
-X: 0, Y: -69.5, Z: 0
+X: 0, Y: 69.5, Z: 0
 
 Now, it should look like this:
 
 ![mario_t_pose_armature.png](https://github.com/Squishy6094/character-select-coop/blob/main/images/wiki/models/mario_t_pose_armature.png)
 
-Now, select only your armature and press Apply as Rest Pose. When rigging back to the original pose, you type the opposite of these rotations (180 -> -180, -20 -> 20), then press Apply as Rest Pose again.
+Now, select only your armature and press Apply as Rest Pose. When rigging back to the original pose, you type the opposite of these rotations (180 -> -180, 20 -> -20), then press Apply as Rest Pose again.
 
 2. Aligning Models
 Position your character's feet so that they match up with Mario's. You may also need to rescale your character.
