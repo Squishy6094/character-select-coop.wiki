@@ -112,7 +112,7 @@ Right Arm
 X: 0, Y: 180 Z: -90
 
 Left/Right Hand
-X: 0, Y: 20, Z: 0
+X: 20, Y: 0, Z: 0
 
 Left/Right Thigh
 X: 0, Y: 180, Z: 0
