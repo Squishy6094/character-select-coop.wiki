@@ -106,19 +106,19 @@ You assigned the left/right limbs to the other side. Select your group, unassign
 Rigging can be way easier if you manually t-pose Mario. Make sure to select bones by names listed below (Select Left Arm, not Left Arm Color). Here are the rotations for each bone:
 
 Left Arm
-X: 0, Y: -90, Z: 180
+X: 0, Y: 180, Z: -90
 
 Right Arm
-X: 0, Y: 90, Z: 180
+X: 0, Y: 180 Z: 90
 
 Left/Right Hand
-X: 0, Y: 0, Z: -20
+X: 0, Y: -20, Z: 0
 
 Left/Right Thigh
-X: 0, Y: 0, Z: 180
+X: 0, Y: 180, Z: 0
 
 Left/Right Shoe
-X: 0, Y: 0, Z: -69.5
+X: 0, Y: -69.5, Z: 0
 
 Now, it should look like this:
 
